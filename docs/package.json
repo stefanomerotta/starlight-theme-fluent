@@ -1,0 +1,32 @@
+{
+  "name": "starlight-fluent-docs",
+  "version": "0.0.1",
+  "license": "MIT",
+  "description": "Starlight theme inspired by Microsoft Fluent2 design system",
+  "author": "stefanomerotta",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.42.10",
+    "astro": "^7.4.8",
+    "sharp": "^0.35.5",
+    "starlight-fluent": "workspace:*"
+  },
+  "private": true,
+  "homepage": "https://github.com/stefanomerotta/starlight-fluent",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stefanomerotta/starlight-fluent.git",
+    "directory": "docs"
+  },
+  "bugs": "https://github.com/stefanomerotta/starlight-fluent/issues",
+  "devDependencies": {
+    "sass-embedded": "^1.108.1"
+  }
+}

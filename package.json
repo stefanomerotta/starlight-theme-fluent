@@ -1,0 +1,27 @@
+{
+  "name": "starlight-fluent-monorepo",
+  "version": "0.0.1",
+  "license": "MIT",
+  "description": "Starlight theme inspired by Microsoft Fluent2 design system",
+  "author": "stefanomerotta",
+  "type": "module",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": ">=22.12.0",
+      "onFail": "download"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.3.4",
+      "onFail": "download"
+    }
+  },
+  "private": true,
+  "homepage": "https://github.com/stefanomerotta/starlight-fluent",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/stefanomerotta/starlight-fluent.git"
+  },
+  "bugs": "https://github.com/stefanomerotta/starlight-fluent/issues"
+}

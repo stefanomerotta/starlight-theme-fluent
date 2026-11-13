@@ -1,0 +1,22 @@
+@use 'sass:meta';
+
+/**
+ * Just like Starlight uses cascade layers to manage the order of its styles, the theme will also use its own layer.
+ * We first define a default, but still overridable, layer order for the theme relative to Starlight's layers.
+ *
+ * @see https://starlight.astro.build/guides/css-and-tailwind/#cascade-layers
+ * @see https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Cascade_layers
+ */
+@layer starlight, fluent;
+
+/**
+ * Scope the theme styles to its own layer so that user styles can override them easily.
+ *
+ * This is where any custom CSS related to the theme should go and the current content is only
+ * provided for demonstration and documentation purposes.
+ *
+ * Feel free to remove it and add your own customizations.
+ */
+@layer fluent {
+  @include meta.load-css('theme');
+}
