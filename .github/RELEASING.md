@@ -37,5 +37,11 @@ validate the connection. No npm token is needed in GitHub Actions.
 
 Bump `version` in `packages/starlight-theme-fluent/package.json` and merge the
 change into `main`. If the version changed, the workflow runs the theme tests,
-creates the tarball, and publishes that same tarball to the public npm registry.
+packs the theme, and creates a GitHub Release tagged `v<version>` at the triggering
+commit, with generated release notes and the tarball attached. Only after the
+GitHub Release succeeds does the workflow publish that same tarball to npm.
 Each release needs a new version; npm does not allow overwriting a published one.
+
+If GitHub publishing succeeds but npm publishing fails, fix the npm error and
+select **Re-run failed jobs** in the workflow run to retry npm without recreating
+the GitHub Release.
