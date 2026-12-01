@@ -1,0 +1,6 @@
+@use '../tokens' as tokens;
+
+starlight-file-tree {
+    background: var(--sl-color-bg-nav);
+    @include tokens.border($radius: lg);
+}

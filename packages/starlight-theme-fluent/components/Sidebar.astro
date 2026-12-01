@@ -1,0 +1,26 @@
+---
+import DefaultSidebar from "@astrojs/starlight/components/Sidebar.astro";
+import SidebarTextbox from "./SidebarTextbox.astro";
+import type {} from "../pluginConfig.ts";
+
+const { features } = Astro.locals.starlightFluent;
+---
+
+{features.sidebarFilter && <SidebarTextbox />}
+<div class="sidebar-menu">
+  <DefaultSidebar {...Astro.props} />
+  <script is:inline data-astro-rerun>
+    (() => {
+      const menu = document.currentScript?.parentElement;
+      if (!menu) return;
+
+      for (const link of menu.querySelectorAll('a[aria-current="page"]')) {
+        let group = link.closest("details");
+        while (group && menu.contains(group)) {
+          group.open = true;
+          group = group.parentElement?.closest("details");
+        }
+      }
+    })();
+  </script>
+</div>

@@ -1,0 +1,100 @@
+@use "sass:map";
+@use "../../styles/tokens" as tokens;
+@use "../../styles/shared/button" as button;
+
+$offset: tokens.spacing(s);
+
+$sides: (
+  above: block-start,
+  below: block-end,
+  before: inline-start,
+  after: inline-end
+);
+
+// Axis along which `align` is applied for each position.
+$cross-axis: (
+  above: inline,
+  below: inline,
+  before: block,
+  after: block
+);
+
+$main-axis: (
+  inline: block,
+  block: inline
+);
+
+.fluent-popover {
+  display: inline-block;
+}
+
+.fluent-popover__trigger {
+  @include button.button;
+  @include button.button-secondary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: tokens.spacing(s-nudge);
+
+  &.primary {
+    @include button.button-primary;
+  }
+
+  &.minimal {
+    @include button.button-minimal;
+  }
+}
+
+.fluent-popover__surface {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  max-inline-size: min(20rem, calc(100vw - #{2 * $offset}));
+  margin: 0;
+  padding: tokens.spacing(l);
+  @include tokens.border;
+  background: var(--sl-color-bg-nav);
+  color: var(--sl-color-text);
+  box-shadow: var(--sl-shadow-lg);
+  font-size: var(--sl-text-sm);
+  overflow: auto;
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  @each $position, $side in $sides {
+    $axis: map.get($cross-axis, $position);
+    $main: map.get($main-axis, $axis);
+
+    &[data-position="#{$position}"] {
+      position-area: $side;
+      margin-#{$main}: $offset;
+      position-try-fallbacks: flip-#{$main}, flip-#{$axis}, flip-#{$main} flip-#{$axis};
+
+      &[data-align="start"] {
+        position-area: $side span-#{$axis}-end;
+      }
+
+      &[data-align="end"] {
+        position-area: $side span-#{$axis}-start;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity tokens.duration(fast) ease,
+      display tokens.duration(fast) allow-discrete,
+      overlay tokens.duration(fast) allow-discrete;
+    opacity: 0;
+
+    &:popover-open {
+      opacity: 1;
+
+      @starting-style {
+        opacity: 0;
+      }
+    }
+  }
+}

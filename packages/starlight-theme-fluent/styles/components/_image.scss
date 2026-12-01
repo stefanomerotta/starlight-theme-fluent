@@ -1,0 +1,46 @@
+@use "../tokens" as tokens;
+
+$size: 40px;
+
+.fluent-image {
+  position: relative;
+  display: inline-flex;
+  cursor: zoom-in;
+
+  &::before {
+    display: grid;
+    place-items: center;
+    content: "\1F50D\FE0E";
+    position: absolute;
+    inset-block-end: tokens.spacing(xs);
+    inset-inline-end: tokens.spacing(xs);
+    width: $size;
+    height: $size;
+    font-size: 22px;
+    line-height: $size;
+    color: var(--sl-color-text);
+    background: rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(8px) contrast(1.5);
+    border-radius: tokens.radius(circular);
+    transition: opacity #{tokens.duration(slow)} ease;
+  }
+
+  &:hover::before {
+    opacity: 0.4;
+  }
+}
+
+.fluent-image--dialog {
+  > :is(picture, span) {
+    display: contents;
+  }
+
+  img {
+    display: block;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    inline-size: auto;
+    block-size: auto;
+    object-fit: contain;
+  }
+}

@@ -1,0 +1,84 @@
+@use "../tokens" as tokens;
+
+.expressive-code {
+  @include tokens.border($radius: lg);
+  overflow: clip;
+
+  *,
+  *::before {
+    border: none;
+  }
+
+  figure.frame {
+    --code-background: var(--sl-color-bg-nav);
+    --ec-frm-edActTabBg: var(--sl-color-bg-nav);
+
+    &.has-title code {
+      padding-block-start: 0;
+    }
+
+    &.is-terminal .header::before {
+      background: var(--sl-color-gray-5);
+    }
+
+    .header {
+      background: var(--code-background);
+      padding-block-start: 7px;
+      padding-block-end: 0;
+
+      &::after {
+        display: none;
+      }
+
+      .title {
+        font-weight: tokens.font-weight(semibold);
+        padding: calc(var(--ec-uiPadBlk) + var(--ec-frm-edActTabIndHt)) var(--ec-uiPadInl);
+
+        &::after {
+          display: none;
+        }
+      }
+    }
+
+    pre code {
+      padding-block-end: tokens.spacing(m);
+    }
+
+    .copy {
+      top: 0.6rem;
+      inset-inline-end: 10px;
+
+      button {
+        opacity: 1;
+        width: 1.8rem;
+        height: 1.8rem;
+        background: transparent;
+
+        &::after {
+          opacity: 0.5;
+        }
+
+        &:hover {
+          &::after,
+          * {
+            opacity: 1;
+          }
+        }
+
+        > div {
+          border-radius: tokens.radius();
+          background: var(--sl-color-gray-6);
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 50rem) {
+  .page:is([data-layout-extend="all"], [data-layout-extend="code"]) .expressive-code {
+    inline-size: fit-content;
+    max-inline-size: 100cqw;
+    min-inline-size: 100%;
+    @include tokens.translate-center();
+  }
+}

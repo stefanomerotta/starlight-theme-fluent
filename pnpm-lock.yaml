@@ -107,11 +107,7 @@ settings:
 
 importers:
 
-  .:
-    devDependencies:
-      node:
-        specifier: runtime:>=22.12.0
-        version: runtime:27.0.0-alpha.0.1.0
+  .: {}
 
   docs:
     dependencies:
@@ -125,21 +121,28 @@ importers:
         specifier: ^0.35.5
         version: 0.35.5(@types/node@24.19.2)
       starlight-fluent:
-        specifier: workspace:*
-        version: link:../packages/starlight-fluent
+        specifier: workspace:starlight-theme-fluent@*
+        version: link:../packages/starlight-theme-fluent
     devDependencies:
+      '@playwright/test':
+        specifier: ^1.65.1
+        version: 1.65.1
       sass-embedded:
         specifier: ^1.108.1
         version: 1.108.1
 
-  packages/starlight-fluent:
+  packages/starlight-theme-fluent:
+    dependencies:
+      sass-embedded:
+        specifier: '>=1.70.0'
+        version: 1.108.1
     devDependencies:
       '@astrojs/starlight':
         specifier: ^0.42.10
-        version: 0.42.10(astro@7.4.8(@types/node@24.19.2)(yaml@2.9.1))
+        version: 0.42.10(astro@7.4.8(@types/node@24.19.2)(sass-embedded@1.108.1)(sass@1.108.1)(yaml@2.9.1))(supports-color@8.1.1)
       astro:
         specifier: ^7.4.8
-        version: 7.4.8(@types/node@24.19.2)(yaml@2.9.1)
+        version: 7.4.8(@types/node@24.19.2)(sass-embedded@1.108.1)(sass@1.108.1)(yaml@2.9.1)
 
 packages:
 
@@ -722,6 +725,11 @@ packages:
   '@parcel/watcher@2.6.0':
     resolution: {integrity: sha512-7FNeNl8NCE7aINx7WXiKQrPYZWC/hvrTsmk6zmxbI7LTXE7hVek/n8AfVgpe2y82zl3w0HvCHN0bVKMBoJcC0w==}
     engines: {node: '>= 10.0.0'}
+
+  '@playwright/test@1.65.1':
+    resolution: {integrity: sha512-y+NCIRm2LvY4slUVWvGh1nujJ8RF/hEisIsq2mtUPgdQC4L701bq5hZGMhrpeXjACvwvO9tj5dJqhvM6TP9lbw==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   '@rolldown/binding-android-arm-eabi@1.2.18':
     resolution: {integrity: sha512-ubTG+4KlidvioxjOFdsdEa2F6JVGZb8m2ByJUqQ7fYzUeT1cEn194POcsQ10PKH4p//q0YQn4SB3YpSuzcA1Yg==}
@@ -1449,106 +1457,6 @@ packages:
   node-mock-http@1.0.5:
     resolution: {integrity: sha512-KQyt/wLjG3TAc7DOUhpqWzgd4ERxR80JOlTK5VE5R1S12IaPVN5qkj4klBce9HPG1Njuup4Sb5bljaT34lIyjw==}
 
-  node@runtime:27.0.0-alpha.0.1.0:
-    resolution:
-      type: variations
-      variants:
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-jr+MK285dWCwYsBIsbj8HxVWqsACCTwivRXzIgz7EYs=
-            type: binary
-            url: https://nodejs.org/download/release/v27.0.0-alpha.0.1.0/node-v27.0.0-alpha.0.1.0-aix-ppc64.tar.gz
-          targets:
-            - cpu: ppc64
-              os: aix
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-CYmyOn2g5bNwtYf2FIuRFSdZ0KA16q4KQMmTzD8eGE4=
-            type: binary
-            url: https://nodejs.org/download/release/v27.0.0-alpha.0.1.0/node-v27.0.0-alpha.0.1.0-darwin-arm64.tar.gz
-          targets:
-            - cpu: arm64
-              os: darwin
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-IOCamEluLWlW3nEgrPnBt+aLN9mrKWFUJVqFq55KNBU=
-            type: binary
-            url: https://nodejs.org/download/release/v27.0.0-alpha.0.1.0/node-v27.0.0-alpha.0.1.0-linux-arm64.tar.gz
-          targets:
-            - cpu: arm64
-              os: linux
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-Hmxs2+mzaPDEoj+wSEMcyTxOeEGCIOWx4cxughJCeHw=
-            type: binary
-            url: https://nodejs.org/download/release/v27.0.0-alpha.0.1.0/node-v27.0.0-alpha.0.1.0-linux-ppc64le.tar.gz
-          targets:
-            - cpu: ppc64le
-              os: linux
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-exC801N76dbz+b93UkHNtuSeOigbBJQH4Fh1MtEPRGw=
-            type: binary
-            url: https://nodejs.org/download/release/v27.0.0-alpha.0.1.0/node-v27.0.0-alpha.0.1.0-linux-s390x.tar.gz
-          targets:
-            - cpu: s390x
-              os: linux
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-HOGYBEaockXKL2np2kY4ha+ZnLCdFW5zsskUnx711Ys=
-            type: binary
-            url: https://nodejs.org/download/release/v27.0.0-alpha.0.1.0/node-v27.0.0-alpha.0.1.0-linux-x64-musl.tar.gz
-          targets:
-            - cpu: x64
-              os: linux
-              libc: musl
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-ZWQ1UGabD0w0hlOFKapQ37GL+GJQALXlQYkfX1UmPeo=
-            type: binary
-            url: https://nodejs.org/download/release/v27.0.0-alpha.0.1.0/node-v27.0.0-alpha.0.1.0-linux-x64.tar.gz
-          targets:
-            - cpu: x64
-              os: linux
-        - resolution:
-            archive: zip
-            bin:
-              node: node.exe
-            integrity: sha256-gwuN1chNdkCk0CJVcarY4bYvK0YSMQNe5XtcEANt4BQ=
-            prefix: node-v27.0.0-alpha.0.1.0-win-arm64
-            type: binary
-            url: https://nodejs.org/download/release/v27.0.0-alpha.0.1.0/node-v27.0.0-alpha.0.1.0-win-arm64.zip
-          targets:
-            - cpu: arm64
-              os: win32
-        - resolution:
-            archive: zip
-            bin:
-              node: node.exe
-            integrity: sha256-Oq5DeDAXNW2OWjtYG0OfxOIxjc+YQUrgjW10yczJjOA=
-            prefix: node-v27.0.0-alpha.0.1.0-win-x64
-            type: binary
-            url: https://nodejs.org/download/release/v27.0.0-alpha.0.1.0/node-v27.0.0-alpha.0.1.0-win-x64.zip
-          targets:
-            - cpu: x64
-              os: win32
-    version: 27.0.0-alpha.0.1.0
-    hasBin: true
-
   normalize-path@3.0.0:
     resolution: {integrity: sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA==}
     engines: {node: '>=0.10.0'}
@@ -1600,6 +1508,16 @@ packages:
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
+
+  playwright-core@1.65.1:
+    resolution: {integrity: sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  playwright@1.65.1:
+    resolution: {integrity: sha512-vJ1FuoOrNwOKHUIVEvSt3jT1L+wjjDpwhwIstKtfvTh8XIG4FG4bIFuvNdMxi81LGfAhUgUZleVFaOLY4RIUUw==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   postcss-nested@7.0.2:
     resolution: {integrity: sha512-5osppouFc0VR9/VYzYxO03VaDa3e8F23Kfd6/9qcZTUI8P58GIYlArOET2Wq0ywSl2o2PjELhYOFI4W7l5QHKw==}
@@ -2148,13 +2066,6 @@ snapshots:
       astro: 7.4.8(@types/node@24.19.2)(sass-embedded@1.108.1)(sass@1.108.1)(yaml@2.9.1)
       es-module-lexer: 3.0.4
 
-  '@astrojs/mdx@8.1.3(@astrojs/markdown-satteri@0.4.7)(astro@7.4.8(@types/node@24.19.2)(yaml@2.9.1))':
-    dependencies:
-      '@astrojs/internal-helpers': 0.13.1
-      '@astrojs/markdown-satteri': 0.4.7
-      astro: 7.4.8(@types/node@24.19.2)(yaml@2.9.1)
-      es-module-lexer: 3.0.4
-
   '@astrojs/prism@4.1.2':
     dependencies:
       prismjs: 1.30.0
@@ -2188,40 +2099,6 @@ snapshots:
       mdast-util-to-string: 4.0.0
       pagefind: 1.6.0
       remark-directive: 4.0.0(supports-color@8.1.1)
-      satteri: 0.10.5
-      ultrahtml: 1.7.0
-      unified: 11.0.5
-      unist-util-visit: 5.2.0
-      vfile: 6.0.3
-      yaml: 2.9.1
-    transitivePeerDependencies:
-      - supports-color
-      - typescript
-
-  '@astrojs/starlight@0.42.10(astro@7.4.8(@types/node@24.19.2)(yaml@2.9.1))':
-    dependencies:
-      '@astrojs/markdown-satteri': 0.4.7
-      '@astrojs/mdx': 8.1.3(@astrojs/markdown-satteri@0.4.7)(astro@7.4.8(@types/node@24.19.2)(yaml@2.9.1))
-      '@astrojs/sitemap': 3.7.4
-      '@pagefind/default-ui': 1.6.0
-      '@types/hast': 3.0.5
-      '@types/mdast': 4.0.4
-      astro: 7.4.8(@types/node@24.19.2)(yaml@2.9.1)
-      astro-expressive-code: 0.44.3(astro@7.4.8(@types/node@24.19.2)(yaml@2.9.1))
-      bcp-47: 2.1.2
-      hast-util-format: 1.1.0
-      hast-util-select: 6.0.4
-      hast-util-to-html: 9.0.6
-      hast-util-to-string: 3.0.1
-      hastscript: 9.0.3
-      i18next: 26.7.2
-      klona: 2.0.6
-      magic-string: 1.4.5
-      mdast-util-directive: 3.2.0
-      mdast-util-to-markdown: 2.2.3
-      mdast-util-to-string: 4.0.0
-      pagefind: 1.6.0
-      remark-directive: 4.0.0
       satteri: 0.10.5
       ultrahtml: 1.7.0
       unified: 11.0.5
@@ -2604,6 +2481,10 @@ snapshots:
       '@parcel/watcher-win32-x64': 2.6.0
     optional: true
 
+  '@playwright/test@1.65.1':
+    dependencies:
+      playwright: 1.65.1
+
   '@rolldown/binding-android-arm-eabi@1.2.18':
     optional: true
 
@@ -2753,12 +2634,6 @@ snapshots:
       rehype-expressive-code: 0.44.3
       url-extras: 0.1.0
 
-  astro-expressive-code@0.44.3(astro@7.4.8(@types/node@24.19.2)(yaml@2.9.1)):
-    dependencies:
-      astro: 7.4.8(@types/node@24.19.2)(yaml@2.9.1)
-      rehype-expressive-code: 0.44.3
-      url-extras: 0.1.0
-
   astro@7.4.8(@types/node@24.19.2)(sass-embedded@1.108.1)(sass@1.108.1)(yaml@2.9.1):
     dependencies:
       '@astrojs/compiler-rs': 0.5.3
@@ -2811,95 +2686,6 @@ snapshots:
       verkit: 0.5.0
       vite: 8.3.7(@types/node@24.19.2)(sass-embedded@1.108.1)(sass@1.108.1)(yaml@2.9.1)
       vitefu: 1.1.3(vite@8.3.7(@types/node@24.19.2)(sass-embedded@1.108.1)(sass@1.108.1)(yaml@2.9.1))
-      xxhash-wasm: 1.1.0
-      zod: 4.6.7
-    optionalDependencies:
-      sharp: 0.35.5(@types/node@24.19.2)
-    transitivePeerDependencies:
-      - '@azure/app-configuration'
-      - '@azure/cosmos'
-      - '@azure/data-tables'
-      - '@azure/identity'
-      - '@azure/keyvault-secrets'
-      - '@azure/storage-blob'
-      - '@capacitor/preferences'
-      - '@deno/kv'
-      - '@netlify/blobs'
-      - '@planetscale/database'
-      - '@types/node'
-      - '@upstash/redis'
-      - '@vercel/blob'
-      - '@vercel/functions'
-      - '@vercel/kv'
-      - '@vitejs/devtools'
-      - aws4fetch
-      - db0
-      - esbuild
-      - idb-keyval
-      - ioredis
-      - jiti
-      - less
-      - sass
-      - sass-embedded
-      - stylus
-      - sugarss
-      - terser
-      - tsx
-      - uploadthing
-      - yaml
-
-  astro@7.4.8(@types/node@24.19.2)(yaml@2.9.1):
-    dependencies:
-      '@astrojs/compiler-rs': 0.5.3
-      '@astrojs/internal-helpers': 0.13.1
-      '@astrojs/markdown-satteri': 0.4.7
-      '@astrojs/telemetry': 3.4.2
-      '@capsizecss/unpack': 4.0.1
-      '@clack/prompts': 1.9.0
-      '@oslojs/encoding': 1.1.0
-      am-i-vibing: 0.5.0
-      aria-query: 5.3.2
-      axobject-query: 4.1.0
-      ci-info: 4.5.0
-      clsx: 2.1.1
-      common-ancestor-path: 2.0.0
-      cookie: 2.0.2
-      devalue: 6.0.3
-      diff: 9.0.0
-      dset: 3.1.4
-      es-module-lexer: 3.0.4
-      flattie: 1.1.1
-      fontace: 0.4.1
-      get-tsconfig: 5.0.0-beta.6
-      github-slugger: 2.0.0
-      html-escaper: 3.0.3
-      http-cache-semantics: 4.3.0
-      jsonc-parser: 3.3.1
-      magic-string: 1.4.5
-      magicast: 0.5.5
-      mri: 1.2.0
-      mrmime: 2.0.1
-      neotraverse: 1.0.1
-      obug: 3.0.0
-      p-limit: 7.3.3
-      p-queue: 10.0.0
-      package-manager-detector: 1.9.0
-      piccolore: 0.1.3
-      picomatch: 4.0.7
-      rolldown: 1.2.18
-      shiki: 4.6.0
-      smol-toml: 1.9.1
-      svgo: 4.1.0
-      tinyclip: 1.0.3
-      tinyexec: 1.3.1
-      tinyglobby: 0.2.17
-      tinyps: 0.5.2
-      ultrahtml: 1.7.0
-      unifont: 1.0.3
-      unstorage: 1.17.6
-      verkit: 0.5.0
-      vite: 8.3.7(@types/node@24.19.2)(yaml@2.9.1)
-      vitefu: 1.1.3(vite@8.3.7(@types/node@24.19.2)(yaml@2.9.1))
       xxhash-wasm: 1.1.0
       zod: 4.6.7
     optionalDependencies:
@@ -3010,10 +2796,6 @@ snapshots:
   csso@5.0.5:
     dependencies:
       css-tree: 2.2.1
-
-  debug@4.4.3:
-    dependencies:
-      ms: 2.1.3
 
   debug@4.4.3(supports-color@8.1.1):
     dependencies:
@@ -3328,20 +3110,6 @@ snapshots:
       '@babel/types': 7.29.11
       source-map-js: 1.2.2
 
-  mdast-util-directive@3.2.0:
-    dependencies:
-      '@types/mdast': 4.0.4
-      '@types/unist': 3.0.3
-      ccount: 2.0.1
-      devlop: 1.1.0
-      mdast-util-from-markdown: 2.1.0
-      mdast-util-to-markdown: 2.2.3
-      micromark-util-character: 2.1.1
-      parse-entities: 4.0.2
-      stringify-entities: 4.0.4
-    transitivePeerDependencies:
-      - supports-color
-
   mdast-util-directive@3.2.0(supports-color@8.1.1):
     dependencies:
       '@types/mdast': 4.0.4
@@ -3353,23 +3121,6 @@ snapshots:
       micromark-util-character: 2.1.1
       parse-entities: 4.0.2
       stringify-entities: 4.0.4
-    transitivePeerDependencies:
-      - supports-color
-
-  mdast-util-from-markdown@2.1.0:
-    dependencies:
-      '@types/mdast': 4.0.4
-      '@types/unist': 3.0.3
-      decode-named-character-reference: 1.3.0
-      devlop: 1.1.0
-      mdast-util-to-string: 4.0.0
-      micromark: 4.0.3
-      micromark-util-decode-numeric-character-reference: 2.0.2
-      micromark-util-decode-string: 2.0.1
-      micromark-util-normalize-identifier: 2.0.1
-      micromark-util-symbol: 2.0.1
-      micromark-util-types: 2.0.3
-      unist-util-stringify-position: 4.0.0
     transitivePeerDependencies:
       - supports-color
 
@@ -3555,29 +3306,6 @@ snapshots:
 
   micromark-util-types@2.0.3: {}
 
-  micromark@4.0.3:
-    dependencies:
-      '@types/debug': 4.1.13
-      debug: 4.4.3
-      decode-named-character-reference: 1.3.0
-      devlop: 1.1.0
-      micromark-core-commonmark: 2.0.4
-      micromark-factory-space: 2.1.0
-      micromark-util-character: 2.1.1
-      micromark-util-chunked: 2.0.1
-      micromark-util-combine-extensions: 2.0.1
-      micromark-util-decode-numeric-character-reference: 2.0.2
-      micromark-util-edit-map: 1.0.0
-      micromark-util-encode: 2.0.1
-      micromark-util-normalize-identifier: 2.0.1
-      micromark-util-resolve-all: 2.0.1
-      micromark-util-sanitize-uri: 2.0.1
-      micromark-util-subtokenize: 2.1.0
-      micromark-util-symbol: 2.0.1
-      micromark-util-types: 2.0.3
-    transitivePeerDependencies:
-      - supports-color
-
   micromark@4.0.3(supports-color@8.1.1):
     dependencies:
       '@types/debug': 4.1.13
@@ -3621,8 +3349,6 @@ snapshots:
   node-fetch-native@1.6.7: {}
 
   node-mock-http@1.0.5: {}
-
-  node@runtime:27.0.0-alpha.0.1.0: {}
 
   normalize-path@3.0.0: {}
 
@@ -3682,6 +3408,12 @@ snapshots:
 
   picomatch@4.0.7: {}
 
+  playwright-core@1.65.1: {}
+
+  playwright@1.65.1:
+    dependencies:
+      playwright-core: 1.65.1
+
   postcss-nested@7.0.2(postcss@8.5.32):
     dependencies:
       postcss: 8.5.32
@@ -3720,15 +3452,6 @@ snapshots:
   rehype-expressive-code@0.44.3:
     dependencies:
       expressive-code: 0.44.3
-
-  remark-directive@4.0.0:
-    dependencies:
-      '@types/mdast': 4.0.4
-      mdast-util-directive: 3.2.0
-      micromark-extension-directive: 4.0.0
-      unified: 11.0.5
-    transitivePeerDependencies:
-      - supports-color
 
   remark-directive@4.0.0(supports-color@8.1.1):
     dependencies:
@@ -4106,25 +3829,9 @@ snapshots:
       sass-embedded: 1.108.1
       yaml: 2.9.1
 
-  vite@8.3.7(@types/node@24.19.2)(yaml@2.9.1):
-    dependencies:
-      lightningcss: 1.33.0
-      picomatch: 4.0.7
-      postcss: 8.5.32
-      rolldown: 1.2.18
-      tinyglobby: 0.2.17
-    optionalDependencies:
-      '@types/node': 24.19.2
-      fsevents: 2.3.3
-      yaml: 2.9.1
-
   vitefu@1.1.3(vite@8.3.7(@types/node@24.19.2)(sass-embedded@1.108.1)(sass@1.108.1)(yaml@2.9.1)):
     optionalDependencies:
       vite: 8.3.7(@types/node@24.19.2)(sass-embedded@1.108.1)(sass@1.108.1)(yaml@2.9.1)
-
-  vitefu@1.1.3(vite@8.3.7(@types/node@24.19.2)(yaml@2.9.1)):
-    optionalDependencies:
-      vite: 8.3.7(@types/node@24.19.2)(yaml@2.9.1)
 
   xxhash-wasm@1.1.0: {}
 

@@ -1,0 +1,55 @@
+---
+export type PopoverPosition = "above" | "below" | "before" | "after";
+export type PopoverAlign = "start" | "center" | "end";
+
+interface Props {
+  label?: string;
+  position?: PopoverPosition;
+  align?: PopoverAlign;
+  class?: string;
+  triggerClass?: string;
+}
+
+const { label, position = "above", align = "center", class: className, triggerClass } = Astro.props;
+const hasTriggerSlot = Astro.slots.has("trigger");
+
+if (!hasTriggerSlot && !label) {
+  throw new Error("Popover requires either a `label` prop or a `trigger` slot.");
+}
+
+const id = `fluent-popover-${crypto.randomUUID()}`;
+const anchor = `--${id}`;
+---
+
+<div class:list={["fluent-popover", className]} data-fluent-popover>
+  <button
+    type="button"
+    class:list={["fluent-popover__trigger", triggerClass]}
+    id={`${id}-trigger`}
+    popovertarget={id}
+    aria-label={hasTriggerSlot ? label : undefined}
+    style={`anchor-name: ${anchor}`}
+  >
+    {hasTriggerSlot ? <slot name="trigger" /> : label}
+  </button>
+  <div
+    class="fluent-popover__surface"
+    id={id}
+    popover="auto"
+    role="group"
+    aria-labelledby={`${id}-trigger`}
+    data-position={position}
+    data-align={align}
+    style={`position-anchor: ${anchor}`}
+  >
+    <slot />
+  </div>
+</div>
+
+<style lang="scss">
+  @use "sass:meta";
+
+  @layer fluent.theme {
+    @include meta.load-css("./popover");
+  }
+</style>

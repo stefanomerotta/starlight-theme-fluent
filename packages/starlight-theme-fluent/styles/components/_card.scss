@@ -1,0 +1,23 @@
+@use "../tokens" as tokens;
+
+.card,
+.sl-link-card {
+  @include tokens.border($radius: lg);
+  padding: tokens.spacing(l);
+  background: var(--sl-color-bg-nav);
+}
+
+.sl-link-card {
+  box-shadow: var(--sl-shadow-md);
+  
+  svg {
+    fill: var(--sl-color-text);
+  }
+
+  &:hover,
+  &:hover:active,
+  &:active:focus-visible {
+    background: var(--sl-color-gray-6);
+    border-color: var(--fluent-border-color);
+  }
+}

@@ -1,0 +1,115 @@
+@use "sass:map";
+
+$spacing-unit: 2px;
+$stroke-width-unit: 1px;
+
+/* ------------------------------ Spacing ------------------------------ */
+$spacings: (
+  xxs: 1,
+  xs: 2,
+  s-nudge: 3,
+  s: 4,
+  m: 6,
+  l: 8
+) !default;
+
+@function spacing($size: xs) {
+  @if not map.has-key($spacings, $size) {
+    @error 'Unsupported spacing: #{$size}';
+  }
+
+  @return map.get($spacings, $size) * $spacing-unit;
+}
+
+/* ------------------------------ Font weights ------------------------------ */
+$font-weights: (
+  semibold: 600,
+  bold: 700
+) !default;
+
+@function font-weight($weight) {
+  @if not map.has-key($font-weights, $weight) {
+    @error 'Unsupported font weight: #{$weight}';
+  }
+
+  @return map.get($font-weights, $weight);
+}
+
+/* ------------------------------ Radius ------------------------------ */
+$radii: (
+  sm: var(--fluent-border-radius-sm),
+  lg: var(--fluent-border-radius-lg),
+  circular: 10000px
+) !default;
+
+@function radius($role: sm) {
+  @if not map.has-key($radii, $role) {
+    @error 'Unsupported radius: #{$role}';
+  }
+
+  @return map.get($radii, $role);
+}
+
+/* ------------------------------ Stroke widths ------------------------------ */
+$stroke-widths: (
+  thin: 1,
+  thick: 2,
+  thicker: 3
+) !default;
+
+@function stroke($weight) {
+  @if not map.has-key($stroke-widths, $weight) {
+    @error 'Unsupported stroke: #{$weight}';
+  }
+
+  @return map.get($stroke-widths, $weight) * $stroke-width-unit;
+}
+
+/* ------------------------------ Durations ------------------------------ */
+$durations: (
+  faster: 100ms,
+  fast: 150ms,
+  slow: 300ms
+) !default;
+
+@function duration($duration) {
+  @if not map.has-key($durations, $duration) {
+    @error 'Unsupported duration: #{$duration}';
+  }
+
+  @return map.get($durations, $duration);
+}
+
+/* ------------------------------ Borders ------------------------------ */
+@mixin border($weight: thin, $radius: sm, $colorVar: --fluent-border-color) {
+  @if not map.has-key($stroke-widths, $weight) {
+    @error 'Unsupported border: #{$weight}';
+  }
+  @if not $colorVar {
+    @error 'Color is required for border';
+  }
+  @if not map.has-key($radii, $radius) {
+    @error 'Unsupported radius: #{$radius}';
+  }
+
+  border: border($weight, $colorVar);
+  border-radius: radius($radius);
+}
+
+@function border($weight: thin, $colorVar: --fluent-border-color) {
+  @if not map.has-key($stroke-widths, $weight) {
+    @error 'Unsupported border: #{$weight}';
+  }
+  @if not $colorVar {
+    @error 'Color is required for border';
+  }
+
+  @return stroke($weight) solid var(#{$colorVar});
+}
+
+/* ------------------------------ Position ------------------------------ */
+@mixin translate-center() {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}

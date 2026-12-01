@@ -1,0 +1,55 @@
+@use "../tokens" as tokens;
+
+@mixin button {
+  @include tokens.border();
+  padding-block: calc(tokens.spacing(s-nudge) - 1px);
+  padding-inline: tokens.spacing(m);
+  font-size: var(--sl-text-base);
+  font-weight: tokens.font-weight(semibold);
+  line-height: var(--sl-line-height);
+  cursor: pointer;
+
+  svg {
+    --sl-icon-size: 1.25rem !important;
+    min-height: calc(var(--sl-text-base) * var(--sl-line-height));
+  }
+
+  &:focus-visible {
+    outline-offset: tokens.stroke(thin);
+  }
+}
+
+@mixin button-primary {
+  color: var(--sl-color-black);
+  background: var(--sl-color-text-accent);
+  border-color: var(--sl-color-text-accent);
+
+  &:hover,
+  &:hover:active,
+  &:active:focus-visible {
+    border-color: var(--sl-color-accent-high);
+    background: var(--sl-color-accent-high);
+  }
+}
+
+@mixin button-secondary {
+  color: var(--sl-color-text);
+  background: var(--sl-color-bg-nav);
+
+  &:hover,
+  &:hover:active,
+  &:active:focus-visible {
+    background: var(--sl-color-gray-6);
+  }
+}
+
+@mixin button-minimal {
+  color: var(--sl-color-text);
+  border-color: transparent;
+
+  &:hover,
+  &:hover:active,
+  &:active:focus-visible {
+    background: var(--sl-color-gray-6);
+  }
+}

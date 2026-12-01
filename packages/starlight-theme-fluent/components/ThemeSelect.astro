@@ -1,0 +1,173 @@
+---
+import DefaultThemeSelect from "@astrojs/starlight/components/ThemeSelect.astro";
+import { Icon } from "@astrojs/starlight/components";
+
+const label = Astro.locals.t("themeSelect.accessibleLabel");
+const lightLabel = Astro.locals.t("themeSelect.light");
+const darkLabel = Astro.locals.t("themeSelect.dark");
+---
+
+<fluent-theme-toggle role="group" aria-label={label}>
+  <button type="button" data-theme-value="light" aria-label={lightLabel} title={lightLabel} aria-pressed="false">
+    <Icon name="sun" class="fluent-theme-toggle__sun" size="1.125rem" />
+  </button>
+  <button type="button" data-theme-value="dark" aria-label={darkLabel} title={darkLabel} aria-pressed="false">
+    <Icon name="moon" class="fluent-theme-toggle__moon" size="1.125rem" />
+  </button>
+  <div hidden>
+    <DefaultThemeSelect />
+  </div>
+</fluent-theme-toggle>
+
+<script>
+  class FluentThemeToggle extends HTMLElement {
+    private observer?: MutationObserver;
+    private events?: AbortController;
+
+    connectedCallback() {
+      const buttons = this.querySelectorAll<HTMLButtonElement>("button[data-theme-value]");
+      const select = this.querySelector("starlight-theme-select select");
+
+      if (!buttons.length || !(select instanceof HTMLSelectElement)) {
+        return;
+      }
+
+      const sync = () => {
+        for (const button of buttons) {
+          button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.themeValue === document.documentElement.dataset.theme)
+          );
+        }
+      };
+
+      this.events = new AbortController();
+
+      for (const button of buttons) {
+        button.addEventListener(
+          "click",
+          () => {
+            select.value = button.dataset.themeValue ?? "auto";
+            select.dispatchEvent(new Event("change", { bubbles: true }));
+          },
+          { signal: this.events.signal }
+        );
+      }
+
+      this.observer = new MutationObserver(sync);
+      this.observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+      sync();
+    }
+
+    disconnectedCallback() {
+      this.observer?.disconnect();
+      this.events?.abort();
+    }
+  }
+
+  if (!customElements.get("fluent-theme-toggle")) {
+    customElements.define("fluent-theme-toggle", FluentThemeToggle);
+  }
+</script>
+
+<style lang="scss">
+  @use "../styles/tokens" as tokens;
+
+  fluent-theme-toggle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding: tokens.spacing(xxs);
+    @include tokens.border($radius: circular);
+    background: var(--sl-color-black);
+    height: 2rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: tokens.spacing(xxs);
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: tokens.radius(circular);
+      background: var(--sl-color-text-accent);
+      pointer-events: none;
+    }
+  }
+
+  :global([data-theme="dark"]) fluent-theme-toggle::before {
+    transform: translateX(100%);
+  }
+
+  :global([data-theme="dark"]) fluent-theme-toggle:dir(rtl)::before {
+    transform: translateX(-100%);
+  }
+
+  button {
+    --sl-icon-color: currentColor;
+
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 1.75rem;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: tokens.radius(circular);
+    background: transparent;
+    color: var(--sl-color-gray-3);
+    cursor: pointer;
+  }
+
+  button:hover:not([aria-pressed="true"]) {
+    background: var(--sl-color-gray-6);
+  }
+
+  button :global(svg) {
+    opacity: 0.7;
+    transform: scale(0.85);
+  }
+
+  button[aria-pressed="true"] {
+    color: var(--sl-color-text-invert);
+  }
+
+  button[aria-pressed="true"] :global(svg) {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  button:focus-visible {
+    outline: #{tokens.stroke(thick)} solid var(--sl-color-text);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    fluent-theme-toggle::before {
+      transition: transform tokens.duration(slow) ease;
+    }
+
+    button {
+      transition:
+        background-color tokens.duration(fast) ease,
+        color tokens.duration(fast) ease;
+    }
+
+    button :global(svg) {
+      transition:
+        transform tokens.duration(slow) ease,
+        opacity tokens.duration(slow) ease;
+    }
+  }
+
+  @media (forced-colors: active) {
+    fluent-theme-toggle::before {
+      background: Highlight;
+    }
+
+    button[aria-pressed="true"] {
+      color: HighlightText;
+    }
+  }
+</style>

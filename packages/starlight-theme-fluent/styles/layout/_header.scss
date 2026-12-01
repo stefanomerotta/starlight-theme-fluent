@@ -1,0 +1,24 @@
+@use "../tokens" as tokens;
+
+.page > header.header > .header,
+.page > header.header > .fluent-header > .header {
+  --sl-icon-color: var(--sl-color-accent-high);
+
+  .site-title {
+    color: var(--sl-color-accent-high);
+  }
+
+  > .sl-flex.print\:hidden > site-search > button[data-open-modal] {
+    position: fixed;
+    top: calc(var(--sl-nav-height) / 2);
+    left: 50vw;
+    height: 2.25rem;
+    transform: translate(-50%, -50%);
+    @include tokens.border();
+
+    &:hover,
+    &:focus-within {
+      border-color: var(--sl-color-accent-high);
+    }
+  }
+}

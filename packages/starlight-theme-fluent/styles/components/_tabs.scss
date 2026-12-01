@@ -1,0 +1,53 @@
+@use "../tokens" as tokens;
+
+starlight-tabs {
+  @include tokens.border($radius: lg);
+
+  .tablist-wrapper {
+    position: relative;
+
+    > ul[role="tablist"] {
+      border-width: tokens.stroke(thin);
+      border-color: var(--fluent-border-color);
+
+      .tab a[role="tab"] {
+        --sl-icon-color: var(--sl-color-gray-3);
+
+        padding-block: tokens.spacing(m);
+        transition: all tokens.duration(slow) ease;
+        box-shadow: none;
+
+        &[aria-selected="true"] {
+          --sl-icon-color: var(--sl-color-text-accent);
+          anchor-name: --fluent-active-tab;
+
+          font-weight: tokens.font-weight(semibold);
+          color: var(--sl-color-text-accent);
+          box-shadow: none;
+        }
+      }
+
+      &::after {
+        position-anchor: --fluent-active-tab;
+        print-color-adjust: exact;
+        
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: anchor(left);
+        right: anchor(right);
+        height: tokens.stroke(thicker);
+        background: var(--sl-color-text-accent);
+
+        transition:
+          left tokens.duration(slow) ease,
+          right tokens.duration(slow) ease;
+      }
+    }
+  }
+
+  div[role="tabpanel"] {
+    margin: 0;
+    padding: tokens.spacing(m);
+  }
+}

@@ -1,0 +1,34 @@
+@use "../../styles/tokens" as tokens;
+@use "../../styles/shared/dialog" as shared;
+
+dialog.fluent-dialog {
+  @include shared.shell;
+}
+
+.fluent-dialog__surface {
+  max-block-size: 85dvh;
+  max-inline-size: 90vw;
+  overflow: hidden;
+  @include shared.surface;  
+}
+
+.fluent-dialog__close {
+  @include shared.close-button;
+}
+
+.fluent-dialog__viewport {
+  display: flex;
+  justify-content: center;
+  min-block-size: 0;
+  max-inline-size: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: tokens.spacing(l);
+}
+
+@media (width < 50rem) {
+  .fluent-dialog__surface {
+    flex-basis: 100%;
+    max-inline-size: 100%;
+  }
+}

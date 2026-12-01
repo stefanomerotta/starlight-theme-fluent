@@ -1,0 +1,53 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends Omit<HTMLAttributes<"input">, "type" | "role" | "class"> {
+  label: string;
+  toggleId: string;
+  labelPosition?: "before" | "after";
+  class?: string;
+}
+
+const { label, toggleId, labelPosition = "after", class: className, ...inputAttributes } = Astro.props;
+---
+
+<label
+  class:list={["fluent-toggle", className]}
+  data-fluent-toggle
+  data-toggle-id={toggleId}
+  data-label-position={labelPosition}
+>
+  <input {...inputAttributes} type="checkbox" role="switch" data-fluent-toggle-input />
+  <span class="fluent-toggle__track" aria-hidden="true"></span>
+  <span class="fluent-toggle__label">{label}</span>
+</label>
+
+<script>
+  import { fluentToggleChange, type FluentToggleChangeDetail } from "./toggleEvent";
+
+  document.addEventListener("change", (event) => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || !input.matches("[data-fluent-toggle-input]")) {
+      return;
+    }
+
+    const toggle = input.closest<HTMLElement>("[data-fluent-toggle]");
+    if (!toggle) return;
+
+    toggle.dispatchEvent(
+      new CustomEvent<FluentToggleChangeDetail>(fluentToggleChange, {
+        bubbles: true,
+        composed: true,
+        detail: { toggleId: toggle.dataset.toggleId!, checked: input.checked }
+      })
+    );
+  });
+</script>
+
+<style lang="scss">
+  @use "sass:meta";
+
+  @layer fluent.theme {
+    @include meta.load-css("./toggle");
+  }
+</style>

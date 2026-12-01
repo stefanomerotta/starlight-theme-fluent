@@ -1,0 +1,12 @@
+@use "../tokens" as tokens;
+
+.pagination-links a {
+  @include tokens.border($radius: lg);
+
+  &:hover,
+  &:hover:active,
+  &:active:focus-visible {
+    border-color: var(--fluent-border-color);
+    background: var(--sl-color-gray-6);
+  }
+}

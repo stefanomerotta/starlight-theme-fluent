@@ -5,12 +5,10 @@
   "description": "Starlight theme inspired by Microsoft Fluent2 design system",
   "author": "stefanomerotta",
   "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "devEngines": {
-    "runtime": {
-      "name": "node",
-      "version": ">=22.12.0",
-      "onFail": "download"
-    },
     "packageManager": {
       "name": "pnpm",
       "version": "12.3.4",
@@ -18,10 +16,10 @@
     }
   },
   "private": true,
-  "homepage": "https://github.com/stefanomerotta/starlight-fluent",
+  "homepage": "https://github.com/stefanomerotta/starlight-theme-fluent",
   "repository": {
     "type": "git",
-    "url": "https://github.com/stefanomerotta/starlight-fluent.git"
+    "url": "https://github.com/stefanomerotta/starlight-theme-fluent.git"
   },
-  "bugs": "https://github.com/stefanomerotta/starlight-fluent/issues"
+  "bugs": "https://github.com/stefanomerotta/starlight-theme-fluent/issues"
 }

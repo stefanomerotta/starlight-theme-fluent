@@ -1,0 +1,41 @@
+@use "../../styles/tokens" as tokens;
+
+.fluent-header {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--sl-nav-gap) / 2);
+  height: 100%;
+
+  > :global(.header) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .fluent-header__settings {
+    height: var(--sl-nav-height);
+    padding-block: tokens.spacing(s);
+    display: flex;
+    align-items: center;
+
+    :global(.fluent-popover__trigger) {
+      background: none;
+      padding: tokens.spacing(s-nudge);
+      color: var(--sl-color-accent-high);
+
+      &:hover {
+        background: var(--sl-color-bg-nav);
+      }
+    }
+  }
+
+  .fluent-header__settings-list {
+    display: flex;
+    flex-direction: column;
+    gap: tokens.spacing(s);
+
+    > :global(.fluent-toggle) {
+      justify-content: space-between;
+      gap: tokens.spacing(l);
+    }
+  }
+}

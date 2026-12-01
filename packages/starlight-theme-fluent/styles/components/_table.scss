@@ -1,0 +1,127 @@
+@use "../tokens" as tokens;
+@use "../config" as config;
+
+table {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  @include tokens.border($radius: lg);
+  background: var(--sl-color-bg-nav);
+
+  tbody {
+    margin: 0;
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+  }
+
+  th {
+    font-weight: tokens.font-weight(bold);
+  }
+
+  th,
+  td {
+    padding: tokens.spacing(s) tokens.spacing(l);
+    border-color: var(--fluent-border-color);
+
+    strong {
+      font-weight: tokens.font-weight(bold);
+    }
+  }
+}
+
+.fluent-table {
+  position: relative;
+  display: inline-block;
+  max-inline-size: 100%;
+  margin-block: tokens.spacing(l);
+
+  :where(.fluent-table__expand) {
+    display: block;
+    margin-inline-start: auto;
+    padding-block: tokens.spacing(xxs);
+  }
+}
+
+.fluent-table--dialog .fluent-table {
+  margin: 0;
+
+  .fluent-table__expand {
+    display: none;
+  }
+
+  .fluent-table__viewport {
+    margin-block-start: 0;
+    inline-size: auto;
+  }
+}
+
+@if config.feature(enhancedTables) {
+  @media (min-width: 50rem) {
+    .page:is([data-layout-extend="all"], [data-layout-extend="table"]) .fluent-table__viewport {
+      @include tokens.translate-center();
+      inline-size: fit-content;
+
+      margin-block-start: tokens.spacing(s);
+    }
+  }
+}
+
+@if config.feature(enhancedTables) == false {
+  @media (min-width: 50rem) {
+    .page.page:is([data-layout-extend="all"], [data-layout-extend="table"]) table {
+      @include tokens.translate-center();
+      max-inline-size: 100cqw;
+      min-width: 100%;
+      border: none;
+      border-collapse: separate;
+
+      th {
+        border-block-start: tokens.border();
+
+        &:first-of-type {
+          border-start-start-radius: tokens.radius(lg);
+          border-inline-start: tokens.border();
+        }
+
+        &:last-of-type {
+          border-start-end-radius: tokens.radius(lg);
+          border-inline-end: tokens.border();
+        }
+      }
+
+      tr {
+        td {
+          &:first-of-type {
+            border-inline-start: tokens.border();
+          }
+
+          &:last-of-type {
+            border-inline-end: tokens.border();
+          }
+        }
+
+        &:last-of-type td {
+          border-block-end: tokens.border();
+
+          &:first-of-type {
+            border-end-start-radius: tokens.radius(lg);
+          }
+          &:last-of-type {
+            border-end-end-radius: tokens.radius(lg);
+          }
+        }
+      }
+    }
+  }
+}
+
+@media print {
+  .fluent-table__expand {
+    display: none;
+  }
+
+  .fluent-table__viewport {
+    margin: 0;
+  }
+}

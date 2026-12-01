@@ -1,0 +1,22 @@
+@use "../tokens" as tokens;
+
+.sl-badge {
+  border-radius: tokens.radius(circular);
+  border-color: rgb(from var(--sl-color-border-badge) r g b / 30%);
+  padding-inline: tokens.spacing(s-nudge);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &.small {
+    block-size: 1.25rem;
+  }
+
+  &.medium {
+    block-size: 1.5rem;
+  }
+
+  &.large {
+    block-size: 2rem;
+  }
+}

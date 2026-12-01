@@ -1,0 +1,184 @@
+@use "config" as config;
+@use "tokens" as tokens;
+
+$shadow: var(--fluent-layout-shadow);
+
+// Sidebar preset
+@if config.layout(sidebar) == "subtle" {
+  :root {
+    --sl-color-bg-sidebar: var(--sl-color-bg);
+  }
+
+  .page {
+    nav.sidebar {
+      sl-sidebar-pane {
+        box-shadow: none;
+
+        .sidebar-content {
+          padding-block-start: tokens.spacing(s);
+        }
+      }
+    }
+  }
+}
+
+// Shadows preset
+@if config.layout(shadows) == "content-only" {
+  :root {
+    --fluent-layout-shadow: none;
+  }
+}
+
+@if config.layout(shadows) == "none" {
+  :root {
+    --sl-shadow-md: none;
+    --sl-shadow-lg: none;
+  }
+}
+
+// Corners preset
+@if config.layout(corners) == "rounded" {
+  :root {
+    --fluent-border-radius-sm: 12px;
+    --fluent-border-radius-lg: 24px;
+    --fluent-layout-border-radius: 12px;
+  }
+}
+
+// Desktop TOC left-right position
+@if config.layout(toc, position) == "left" {
+  @media (min-width: 72rem) {
+    [data-has-toc] {
+      .main-pane {
+        order: 2;
+        margin-inline-start: var(--fluent-layout-spacing);
+      }
+
+      .right-sidebar-container {
+        margin-inline-start: 0;
+      }
+    }
+  }
+}
+
+// Mobile merged TOC adjustments
+@if config.layout(toc, mobile) == "merged" {
+  @media (width < 72rem) {
+    :root[data-has-toc] {
+      .main-frame {
+        padding-top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height));
+      }
+
+      mobile-starlight-toc > nav {
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+      }
+
+      .main-pane {
+        border-start-start-radius: 0;
+        border-start-end-radius: 0;
+        border-top: tokens.border();
+        z-index: calc(var(--sl-z-index-toc) + 1);
+      }
+    }
+  }
+}
+
+// Desktop merged TOC adjustments
+@if config.layout(toc, desktop) == "merged" {
+  $main-side: start;
+  $toc-side: end;
+  $translate: -100%;
+
+  @if config.layout(toc, position) == "right" {
+    $main-side: end;
+    $toc-side: start;
+    $translate: 0;
+  }
+
+  @media (min-width: 72rem) {
+    :root[data-has-toc] {
+      .main-frame > .lg\:sl-flex {
+        box-shadow: $shadow;
+        position: relative;
+      }
+
+      .main-pane {
+        margin-inline-#{$main-side}: 0;
+        border-start-#{$main-side}-radius: 0;
+        border-end-#{$main-side}-radius: 0;
+        box-shadow: none;
+      }
+
+      .right-sidebar-container {
+        margin-inline-#{$toc-side}: 0;
+      }
+
+      .right-sidebar {
+        border-start-#{$toc-side}-radius: 0;
+        border-end-#{$toc-side}-radius: 0;
+        border-inline-#{$toc-side}: tokens.border();
+        box-shadow: none;
+      }
+
+      .fluent-sash[data-property="--fluent-toc-width"] {
+        transform: translateX(#{$translate});
+
+        &::after {
+          display: none;
+        }
+        &::before {
+          border-radius: 0;
+        }
+      }
+    }
+  }
+}
+
+// Panels preset
+@if config.layout(panels) == "standard" {
+  $toc-side: end;
+  $translate: -100%;
+
+  @if config.layout(toc, position) == "right" {
+    $toc-side: start;
+    $translate: 0;
+  }
+
+  :root {
+    --fluent-layout-border-radius: 0px;
+    --fluent-layout-spacing: 0px;
+    --fluent-sash-size: 6px;
+    --fluent-layout-shadow: none;
+  }
+
+  .sidebar-content {
+    border-inline-end: tokens.border();
+  }
+
+  header,
+  #starlight__mobile-toc {
+    border-bottom: tokens.border();
+  }
+
+  @media (min-width: 72rem) {
+    :root[data-has-toc] {
+      .right-sidebar {
+        border-inline-#{$toc-side}: tokens.border();
+      }
+
+      .fluent-sash {
+        &[data-property="--fluent-toc-width"] {
+          transform: translateX(#{$translate});
+        }
+
+        &::after {
+          display: none;
+        }
+        &::before {
+          border-radius: 0;
+        }
+      }
+    }
+  }
+}

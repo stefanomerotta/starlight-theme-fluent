@@ -1,0 +1,165 @@
+@use "../../styles/tokens" as tokens;
+
+.fluent-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: tokens.spacing(s);
+  min-height: 2rem;
+  color: var(--sl-color-text);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  cursor: pointer;
+
+  > input {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 50%;
+    width: 40px;
+    height: 20px;
+    margin: 0;
+    opacity: 0;
+    transform: translateY(-50%);
+    cursor: inherit;
+  }
+
+  &[data-label-position="before"] {
+    flex-direction: row-reverse;
+
+    > input {
+      inset-inline: auto 0;
+    }
+  }
+
+  &__track {
+    position: relative;
+    box-sizing: border-box;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 20px;
+    margin: 0;
+    border: tokens.stroke(thin) solid var(--sl-color-gray-3);
+    border-radius: tokens.radius(circular);
+    background: transparent;
+    pointer-events: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 3px;
+      top: 3px;
+      width: 12px;
+      height: 12px;
+      border-radius: tokens.radius(circular);
+      background: var(--sl-color-gray-3);
+    }
+  }
+
+  &__label {
+    margin: 0;
+  }
+
+  & > input:checked + .fluent-toggle__track {
+    border-color: var(--sl-color-text-accent);
+    background: var(--sl-color-text-accent);
+
+    &::before {
+      inset-inline-start: 23px;
+      background: var(--sl-color-text-invert);
+    }
+  }
+
+  @media (forced-colors: none) {
+    &:hover > input:not(:disabled) + .fluent-toggle__track {
+      border-color: var(--sl-color-text);
+
+      &::before {
+        background: var(--sl-color-text);
+      }
+    }
+
+    &:hover > input:checked:not(:disabled) + .fluent-toggle__track {
+      border-color: var(--sl-color-accent);
+      background: var(--sl-color-accent);
+
+      &::before {
+        background: var(--sl-color-text-invert);
+      }
+    }
+  }
+
+  & > input:focus-visible + .fluent-toggle__track {
+    outline: tokens.stroke(thick) solid var(--sl-color-text);
+    outline-offset: tokens.spacing(xxs);
+  }
+
+  &:has(> input:disabled) {
+    color: var(--sl-color-gray-3);
+    cursor: not-allowed;
+  }
+
+  & > input:disabled + .fluent-toggle__track,
+  & > input:disabled:checked + .fluent-toggle__track {
+    border-color: var(--sl-color-gray-4);
+    background: transparent;
+
+    &::before {
+      background: var(--sl-color-gray-4);
+    }
+  }
+
+  & > input:disabled:checked + .fluent-toggle__track {
+    background: var(--sl-color-gray-5);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &__track {
+      transition:
+        background-color tokens.duration(fast) ease,
+        border-color tokens.duration(fast) ease;
+
+      &::before {
+        transition:
+          inset-inline-start tokens.duration(fast) ease,
+          background-color tokens.duration(fast) ease;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    &__track {
+      forced-color-adjust: none;
+    }
+
+    & > input + .fluent-toggle__track {
+      border-color: ButtonText;
+      background: Canvas;
+
+      &::before {
+        background: ButtonText;
+      }
+    }
+
+    & > input:checked + .fluent-toggle__track {
+      border-color: Highlight;
+      background: Highlight;
+
+      &::before {
+        background: HighlightText;
+      }
+    }
+
+    & > input:disabled + .fluent-toggle__track {
+      border-color: GrayText;
+      background: Canvas;
+
+      &::before {
+        background: GrayText;
+      }
+    }
+
+    & > input:focus-visible + .fluent-toggle__track {
+      outline-color: Highlight;
+    }
+  }
+}

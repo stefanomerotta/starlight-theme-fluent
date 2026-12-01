@@ -1,0 +1,104 @@
+@use "../../styles/tokens" as tokens;
+@use "../../styles/shared/dialog" as shared;
+@use "../../styles/shared/button" as button;
+
+dialog.fluent-image-dialog {
+  @include shared.shell;
+}
+
+.fluent-image-dialog__surface {
+  gap: tokens.spacing(s);
+  max-inline-size: 94vw;
+  max-block-size: 86dvh;
+  padding: tokens.spacing(m);
+  @include shared.surface;
+  background: var(--sl-color-bg);
+}
+
+.fluent-image-dialog__viewport {
+  position: relative;
+  inline-size: 90vw;
+  block-size: 90dvh;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: var(--sl-color-bg-nav);
+  touch-action: none;
+
+  &.is-zoomed {
+    overflow: auto;
+    cursor: grab;
+  }
+
+  &.is-panning {
+    cursor: grabbing;
+  }
+}
+
+.fluent-image-dialog__canvas {
+  display: grid;
+  place-items: center;
+  min-inline-size: 100%;
+  min-block-size: 100%;
+}
+
+.fluent-image-dialog__image-source {
+  display: contents;
+}
+
+.fluent-image-dialog__canvas img {
+  display: block;
+  max-inline-size: none;
+  max-block-size: none;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.fluent-image-dialog__controls {
+  position: absolute;
+  inset-block-end: max(tokens.spacing(s), env(safe-area-inset-bottom));
+  inset-inline-start: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-50%);
+  gap: tokens.spacing(xs);
+  padding: tokens.spacing(xs);
+  min-block-size: 40px;
+  border-radius: tokens.radius(sm);
+  background: var(--sl-color-bg-nav);
+  box-shadow: var(--fluent-glow);
+
+  button {
+    @include button.button;
+    @include button.button-primary;
+  }
+
+  output {
+    min-inline-size: 4ch;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    font-weight: tokens.font-weight(semibold);
+  }
+}
+
+.fluent-image-dialog__close {
+  z-index: 1;
+  @include shared.close-button;
+}
+
+@media (width < 50rem) {
+  .fluent-image-dialog__surface {
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+  }
+
+  .fluent-image-dialog__viewport {
+    inline-size: 100%;
+    block-size: 70dvh;
+  }
+}

@@ -1,0 +1,28 @@
+@use "sass:map";
+
+$layout: (
+  toc: (
+    desktop: splitted,
+    mobile: splitted,
+    position: right
+  ),
+  sidebar: normal,
+  corners: squared,
+  shadows: content-only,
+  panels: islands
+) !default;
+
+$features: (
+  sidebarFilter: true,
+  resizablePanels: true,
+  enhancedTables: true,
+  enhancedImages: true
+) !default;
+
+@function layout($keys...) {
+  @return map.get($layout, $keys...);
+}
+
+@function feature($name) {
+  @return map.get($features, $name);
+}

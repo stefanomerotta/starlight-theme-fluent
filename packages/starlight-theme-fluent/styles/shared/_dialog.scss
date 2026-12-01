@@ -1,0 +1,60 @@
+@use "../tokens" as tokens;
+@use "../shared/button" as button;
+
+@mixin shell {
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 100vw;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: inherit;
+
+  &[open] {
+    display: grid;
+    place-items: center;
+  }
+
+  &::backdrop {
+    background-color: var(--sl-color-backdrop-overlay);
+    backdrop-filter: blur(0.25rem);
+  }
+
+  @media (width < 50rem) {
+    padding: tokens.spacing(s);
+  }
+
+  @media print {
+    display: none;
+  }
+}
+
+@mixin surface {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  background: var(--sl-color-bg-nav);
+  color: var(--sl-color-text);
+  @include tokens.border;
+  box-shadow: var(--fluent-glow);
+}
+
+@mixin close-button {
+  position: absolute;
+  top: tokens.spacing(s);
+  inset-inline-end: tokens.spacing(s);
+  @include button.button;
+  @include button.button-secondary;
+  box-shadow: var(--fluent-glow);
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0;
+}

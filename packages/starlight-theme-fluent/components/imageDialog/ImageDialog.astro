@@ -1,0 +1,337 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+
+const t = Astro.locals.t;
+const imageLabel = t("starlightFluent.imageDialog.label");
+const closeLabel = t("starlightFluent.imageDialog.close");
+const zoomOutLabel = t("starlightFluent.imageDialog.zoomOut");
+const zoomInLabel = t("starlightFluent.imageDialog.zoomIn");
+const resetZoomLabel = t("starlightFluent.imageDialog.resetZoom");
+---
+
+<dialog class="fluent-image-dialog" id="fluent-image-dialog" data-fluent-image-dialog data-default-label={imageLabel} aria-label={imageLabel}>
+  <button
+    class="fluent-image-dialog__close"
+    type="button"
+    data-image-dialog-close
+    aria-label={closeLabel}
+    title={closeLabel}
+  >
+    <Icon name="close" size="1.25rem" />
+  </button>
+  <section class="fluent-image-dialog__surface">
+    <div class="fluent-image-dialog__viewport" data-image-dialog-viewport tabindex="0" aria-label={t("starlightFluent.imageDialog.viewer")}>
+      <div class="fluent-image-dialog__canvas" data-image-dialog-canvas></div>
+    </div>
+  </section>
+  <div class="fluent-image-dialog__controls" aria-label={t("starlightFluent.imageDialog.zoomControls")}>
+    <button type="button" data-image-dialog-zoom-out aria-label={zoomOutLabel} title={zoomOutLabel}>
+      &minus;
+    </button>
+    <output data-image-dialog-zoom-level aria-live="polite">
+      100%
+    </output>
+    <button type="button" data-image-dialog-zoom-in aria-label={zoomInLabel} title={zoomInLabel}>
+      +
+    </button>
+    <button type="button" data-image-dialog-zoom-reset aria-label={resetZoomLabel} title={resetZoomLabel}>
+      {t("starlightFluent.imageDialog.reset")}
+    </button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-fluent-image-dialog]");
+  const viewport = dialog?.querySelector<HTMLElement>("[data-image-dialog-viewport]");
+  const canvas = dialog?.querySelector<HTMLElement>("[data-image-dialog-canvas]");
+  const zoomLevel = dialog?.querySelector<HTMLOutputElement>("[data-image-dialog-zoom-level]");
+  let activeTrigger: HTMLElement | undefined;
+  let activeImage: HTMLImageElement | undefined;
+  let fitWidth = 0;
+  let fitHeight = 0;
+  let zoom = 1;
+
+  const minZoom = 0.25;
+  const maxZoom = 8;
+  const zoomStep = 1.2;
+  const clamp = (value: number) => Math.max(minZoom, Math.min(maxZoom, value));
+
+  function renderZoom(anchor?: { x: number; y: number; ratioX: number; ratioY: number }): void {
+    if (!activeImage || !viewport || !canvas || !zoomLevel) {
+      return;
+    }
+
+    const width = fitWidth * zoom;
+    const height = fitHeight * zoom;
+    activeImage.style.width = `${width}px`;
+    activeImage.style.height = `${height}px`;
+    canvas.style.width = `${Math.max(viewport.clientWidth, width)}px`;
+    canvas.style.height = `${Math.max(viewport.clientHeight, height)}px`;
+    viewport.classList.toggle("is-zoomed", zoom > 1);
+    zoomLevel.value = `${Math.round(zoom * 100)}%`;
+
+    if (anchor) {
+      requestAnimationFrame(() => {
+        if (!activeImage || !viewport) {
+          return;
+        }
+
+        const imageRect = activeImage.getBoundingClientRect();
+        viewport.scrollLeft += imageRect.left + anchor.ratioX * imageRect.width - anchor.x;
+        viewport.scrollTop += imageRect.top + anchor.ratioY * imageRect.height - anchor.y;
+      });
+    }
+  }
+
+  function fitImage(): void {
+    if (!activeImage || !viewport) {
+      return;
+    }
+
+    const naturalWidth = activeImage.naturalWidth;
+    const naturalHeight = activeImage.naturalHeight;
+    if (!naturalWidth || !naturalHeight) {
+      return;
+    }
+
+    const scale = Math.min(1, viewport.clientWidth / naturalWidth, viewport.clientHeight / naturalHeight);
+    fitWidth = naturalWidth * scale;
+    fitHeight = naturalHeight * scale;
+    renderZoom();
+  }
+
+  function setZoom(value: number, x?: number, y?: number): void {
+    if (!activeImage) {
+      return;
+    }
+
+    let anchor: { x: number; y: number; ratioX: number; ratioY: number } | undefined;
+
+    if (x !== undefined && y !== undefined) {
+      const rect = activeImage.getBoundingClientRect();
+      anchor = {
+        x,
+        y,
+        ratioX: rect.width ? Math.max(0, Math.min(1, (x - rect.left) / rect.width)) : 0.5,
+        ratioY: rect.height ? Math.max(0, Math.min(1, (y - rect.top) / rect.height)) : 0.5
+      };
+    }
+
+    zoom = clamp(value);
+    renderZoom(anchor);
+  }
+
+  function closeImageDialog(): void {
+    if (dialog?.open) {
+      dialog.close();
+    }
+  }
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element) || !dialog || !viewport || !canvas) {
+      return;
+    }
+
+    const target = event.target;
+
+    if (target.closest("[data-image-dialog-close]") || target === dialog) {
+      closeImageDialog();
+      return;
+    }
+
+    if (target.closest("[data-image-dialog-zoom-in]")) {
+      setZoom(zoom * zoomStep);
+      return;
+    }
+
+    if (target.closest("[data-image-dialog-zoom-out]")) {
+      setZoom(zoom / zoomStep);
+      return;
+    }
+
+    if (target.closest("[data-image-dialog-zoom-reset]")) {
+      setZoom(1);
+      viewport.scrollTo({ left: 0, top: 0 });
+      return;
+    }
+
+    const trigger = target.closest<HTMLElement>("[data-image-dialog-trigger]");
+    if (!trigger || dialog.open) {
+      return;
+    }
+
+    if (
+      trigger instanceof HTMLAnchorElement &&
+      (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)
+    ) {
+      return;
+    }
+
+    const source = trigger.querySelector<HTMLElement>("[data-image-dialog-content]");
+    if (!source) {
+      return;
+    }
+
+    if (trigger instanceof HTMLAnchorElement) {
+      event.preventDefault();
+    }
+
+    activeTrigger = trigger;
+    activeTrigger.setAttribute("aria-expanded", "true");
+    activeTrigger.setAttribute("aria-controls", dialog.id);
+    dialog.setAttribute("aria-label", trigger.dataset.imageDialogLabel || dialog.dataset.defaultLabel || "");
+    canvas.replaceChildren(source.cloneNode(true));
+    activeImage = canvas.querySelector("img") ?? undefined;
+    zoom = 1;
+    viewport.classList.remove("is-zoomed");
+
+    dialog.showModal();
+    dialog.querySelector<HTMLButtonElement>("[data-image-dialog-close]")?.focus();
+
+    if (activeImage) {
+      if (activeImage.complete) {
+        requestAnimationFrame(fitImage);
+      } else {
+        activeImage.addEventListener("load", fitImage, { once: true });
+      }
+    }
+  });
+
+  viewport?.addEventListener(
+    "wheel",
+    (event) => {
+      if (!activeImage || (!event.ctrlKey && !event.metaKey)) {
+        return;
+      }
+
+      event.preventDefault();
+      setZoom(zoom * Math.exp(-event.deltaY * 0.002), event.clientX, event.clientY);
+    },
+    { passive: false }
+  );
+
+  document.addEventListener(
+    "keydown",
+    (event) => {
+      if (!dialog?.open || (!event.ctrlKey && !event.metaKey)) {
+        return;
+      }
+
+      if (event.key === "0") {
+        event.preventDefault();
+        setZoom(1);
+        viewport?.scrollTo({ left: 0, top: 0 });
+      } else if (event.key === "+" || event.key === "=" || event.key === "Add") {
+        event.preventDefault();
+        setZoom(zoom * zoomStep);
+      } else if (event.key === "-" || event.key === "_" || event.key === "Subtract") {
+        event.preventDefault();
+        setZoom(zoom / zoomStep);
+      }
+    },
+    true
+  );
+
+  type PointerPoint = { x: number; y: number; pointerType: "mouse" | "touch" };
+  const pointers = new Map<number, PointerPoint>();
+  let pinchStart: { distance: number; zoom: number } | undefined;
+  let panStart: { x: number; y: number; left: number; top: number } | undefined;
+  const distance = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
+
+  viewport?.addEventListener("pointerdown", (event) => {
+    const isTouch = event.pointerType === "touch";
+    const isMousePan = event.pointerType === "mouse" && event.button === 0 && zoom > 1;
+    if ((!isTouch && !isMousePan) || !activeImage || !viewport) {
+      return;
+    }
+
+    if (isMousePan) {
+      event.preventDefault();
+    }
+
+    viewport.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, {
+      x: event.clientX,
+      y: event.clientY,
+      pointerType: event.pointerType as "mouse" | "touch"
+    });
+
+    const touchPointers = [...pointers.values()].filter((pointer) => pointer.pointerType === "touch");
+    if (isTouch && touchPointers.length === 2) {
+      const [first, second] = touchPointers as [PointerPoint, PointerPoint];
+      pinchStart = { distance: distance(first, second), zoom };
+      panStart = undefined;
+    } else if (pointers.size === 1 && zoom > 1) {
+      panStart = { x: event.clientX, y: event.clientY, left: viewport.scrollLeft, top: viewport.scrollTop };
+      viewport.classList.add("is-panning");
+    }
+  });
+
+  viewport?.addEventListener("pointermove", (event) => {
+    if (!pointers.has(event.pointerId) || !viewport) {
+      return;
+    }
+
+    const pointer = pointers.get(event.pointerId)!;
+    pointers.set(event.pointerId, { ...pointer, x: event.clientX, y: event.clientY });
+
+    const touchPointers = [...pointers.values()].filter((current) => current.pointerType === "touch");
+    if (touchPointers.length === 2 && pinchStart) {
+      const [first, second] = touchPointers as [PointerPoint, PointerPoint];
+      setZoom(
+        (pinchStart.zoom * distance(first, second)) / pinchStart.distance,
+        (first.x + second.x) / 2,
+        (first.y + second.y) / 2
+      );
+    } else if (pointers.size === 1 && panStart && zoom > 1) {
+      viewport.scrollLeft = panStart.left - (event.clientX - panStart.x);
+      viewport.scrollTop = panStart.top - (event.clientY - panStart.y);
+    }
+  });
+
+  const finishPointer = (event: PointerEvent) => {
+    pointers.delete(event.pointerId);
+    if ([...pointers.values()].filter((pointer) => pointer.pointerType === "touch").length < 2) {
+      pinchStart = undefined;
+    }
+
+    const remaining = pointers.values().next().value as PointerPoint | undefined;
+    panStart =
+      remaining && viewport
+        ? { x: remaining.x, y: remaining.y, left: viewport.scrollLeft, top: viewport.scrollTop }
+        : undefined;
+
+    if (!pointers.size) {
+      viewport?.classList.remove("is-panning");
+    }
+  };
+
+  viewport?.addEventListener("pointerup", finishPointer);
+  viewport?.addEventListener("pointercancel", finishPointer);
+
+  dialog?.addEventListener("close", () => {
+    canvas?.replaceChildren();
+    activeImage = undefined;
+    pointers.clear();
+    pinchStart = undefined;
+    panStart = undefined;
+    viewport?.classList.remove("is-panning");
+    activeTrigger?.setAttribute("aria-expanded", "false");
+    activeTrigger?.focus();
+    activeTrigger = undefined;
+  });
+
+  window.addEventListener("resize", () => {
+    if (dialog?.open) {
+      requestAnimationFrame(fitImage);
+    }
+  });
+</script>
+
+<style lang="scss">
+  @use "sass:meta";
+
+  @layer fluent.theme {
+    @include meta.load-css("./imageDialog");
+  }
+</style>

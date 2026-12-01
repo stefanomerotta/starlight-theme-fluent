@@ -1,0 +1,14 @@
+@use "../tokens" as tokens;
+
+.sl-banner {
+  width: 100cqw;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+
+  [data-has-toc] & {
+    @media (min-width: 72rem) {
+      width: calc(100cqw - var(--fluent-toc-width));
+    }
+  }
+}

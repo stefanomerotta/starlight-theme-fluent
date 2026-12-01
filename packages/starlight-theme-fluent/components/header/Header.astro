@@ -1,0 +1,66 @@
+---
+import DefaultHeader from "@astrojs/starlight/components/Header.astro";
+import { Icon } from "@astrojs/starlight/components";
+import Popover from "../popover/Popover.astro";
+import Toggle from "../toggle/Toggle.astro";
+import { createLayoutExtendScript, toggleIds } from "./layoutExtend";
+
+const t = Astro.locals.t;
+---
+
+<div class="fluent-header">
+  <DefaultHeader {...Astro.props} />
+  <Popover label={t("starlightFluent.header.settings")} position="below" align="end" triggerClass="minimal" class="fluent-header__settings">
+    <Icon name="setting" slot="trigger" />
+    <div class="fluent-header__settings-list">
+      <Toggle label={t("starlightFluent.header.fullWidthTables")} toggleId={toggleIds.table} labelPosition="before" />
+      <Toggle label={t("starlightFluent.header.fullWidthCodeBlocks")} toggleId={toggleIds.code} labelPosition="before" />
+    </div>
+  </Popover>
+  <script is:inline data-astro-rerun set:html={createLayoutExtendScript()} />
+</div>
+
+<script>
+  import { fluentToggleChange } from "../toggle/toggleEvent";
+  import { applyLayoutExtend, readLayoutExtend, storageKey, toggleIds, toLayoutExtend } from "./layoutExtend";
+
+  const isChecked = (page: HTMLElement, toggleId: string): boolean =>
+    page.querySelector<HTMLInputElement>(`[data-fluent-toggle][data-toggle-id="${toggleId}"] input`)?.checked ?? false;
+
+  document.addEventListener(fluentToggleChange, (event) => {
+    if (!Object.values<string>(toggleIds).includes(event.detail.toggleId)) {
+      return;
+    }
+
+    const page = (event.target as HTMLElement).closest<HTMLElement>(".page");
+    if (!page) {
+      return;
+    }
+
+    const value = toLayoutExtend(isChecked(page, toggleIds.table), isChecked(page, toggleIds.code));
+    applyLayoutExtend(page, value);
+
+    try {
+      localStorage.setItem(storageKey, value);
+    } catch {}
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key !== storageKey && event.key !== null) {
+      return;
+    }
+
+    const page = document.querySelector<HTMLElement>(".page");
+    if (page) {
+      applyLayoutExtend(page, readLayoutExtend());
+    }
+  });
+</script>
+
+<style lang="scss">
+  @use "sass:meta";
+
+  @layer fluent.theme {
+    @include meta.load-css("./header");
+  }
+</style>

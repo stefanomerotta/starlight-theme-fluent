@@ -1,0 +1,129 @@
+@use "../../styles/tokens" as tokens;
+
+$panels-gap: var(--fluent-layout-spacing) !default;
+$sash-hover-size: var(--fluent-sash-size);
+$sash-size: var(--fluent-sash-size);
+
+.fluent-sash {
+  position-anchor: var(--fluent-sash-anchor);
+
+  position: fixed;
+  top: anchor(top);
+  bottom: anchor(bottom);
+  z-index: calc(var(--sl-z-index-menu) + 1);
+  width: $sash-size;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+
+  &[data-side="start"],
+  &:dir(rtl)[data-side="end"] {
+    left: calc(anchor(left) - #{$sash-size} / 2);
+  }
+
+  &[data-side="end"],
+  &:dir(rtl)[data-side="start"] {
+    left: calc(anchor(right) + #{$sash-size} / 2);
+  }
+
+  &[hidden] {
+    display: none;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    width: $sash-hover-size;
+    transform: translateX(-50%);
+    background: transparent;
+    pointer-events: none;
+    border-radius: tokens.radius(circular);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 2px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: currentColor;
+    color: var(--sl-color-gray-4);
+    box-shadow:
+      0 -5px currentColor,
+      0 5px currentColor;
+    pointer-events: none;
+  }
+
+  &.hover::before,
+  &.active::before,
+  &:focus-visible::before {
+    background: var(--fluent-sash-color);
+  }
+
+  &.hover::after,
+  &.active::after,
+  &:focus-visible::after {
+    opacity: 0;
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+:global([data-fluent-sash-idle]) .fluent-sash::after {
+  opacity: 0;
+}
+
+html.fluent-resizing {
+  &,
+  & * {
+    cursor: var(--fluent-resize-cursor, ew-resize) !important;
+    user-select: none !important;
+  }
+  iframe {
+    pointer-events: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fluent-sash::before {
+    transition: background-color tokens.duration(faster) ease-out;
+  }
+
+  .fluent-sash::after {
+    transition: opacity tokens.duration(fast) ease-out;
+  }
+
+  :global([data-fluent-sash-idle]) .fluent-sash::after {
+    transition-duration: tokens.duration(slow);
+  }
+}
+
+@media (pointer: coarse) {
+  .fluent-sash {
+    width: max(20px, $sash-size);
+  }
+}
+
+@media (forced-colors: active) {
+  .fluent-sash {
+    --fluent-sash-color: Highlight;
+  }
+
+  .fluent-sash::after {
+    color: CanvasText;
+  }
+}
+
+@media print {
+  .fluent-sash {
+    display: none;
+  }
+}

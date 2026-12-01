@@ -3,7 +3,7 @@ packages:
   - 'packages/*'
 
 allowBuilds:
-  '@parcel/watcher': set this to true or false
+  '@parcel/watcher': true
   esbuild: false # https://github.com/evanw/esbuild/issues/4085#issuecomment-2696009329
   sharp: false # https://sharp.pixelplumbing.com/install/
 

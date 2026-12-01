@@ -1,0 +1,67 @@
+@use "../tokens" as tokens;
+@use "../config" as config;
+
+.sidebar-menu {
+  flex: 1;
+  scrollbar-gutter: stable both-edges;
+  overflow-y: auto;
+
+  ul.top-level > li + li {
+    border-block-start: tokens.border();
+    padding-block: tokens.spacing(xxs);
+  }
+
+  details > summary {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: tokens.spacing(xxs);
+    padding-inline-start: 0;
+  }
+
+  li {
+    margin-block: tokens.spacing(xxs);
+    border: none;
+
+    a {
+      border-radius: tokens.radius();
+
+      &:not([aria-current="page"]):hover {
+        background: var(--sl-color-gray-6);
+      }
+    }
+  }
+
+  ul ul > li {
+    margin-inline: 0;
+    padding-inline-start: calc(tokens.spacing(l) - tokens.spacing(xxs));
+
+    > details {
+      margin-inline-start: tokens.spacing(xs);
+    }
+
+    > a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .sl-badge {
+        flex-shrink: 0;
+      }
+
+      &:hover span:not(.sl-badge) {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+@media (width < 50rem) {
+  ul.top-level > li:first-child + li {
+    border-block-start: tokens.border();
+    padding-block-start: tokens.spacing(xxs);
+  }
+
+  .mobile-preferences {
+    align-items: center;
+  }
+}

@@ -1,0 +1,18 @@
+@use "../tokens" as tokens;
+@use "../shared/button" as shared;
+
+.sl-link-button {
+  @include shared.button;
+
+  &.primary {
+    @include shared.button-primary;
+  }
+
+  &.secondary {
+    @include shared.button-secondary;
+  }
+
+  &.minimal {
+    @include shared.button-minimal;
+  }
+}

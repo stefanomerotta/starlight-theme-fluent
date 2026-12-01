@@ -1,0 +1,36 @@
+---
+import type {} from "@astrojs/starlight";
+import DefaultPageFrame from "@astrojs/starlight/components/PageFrame.astro";
+import { sashProperties } from "./sash/sashProperties.ts";
+import type {} from "../pluginConfig.ts";
+import Dialog from "./dialog/Dialog.astro";
+import ImageDialog from "./imageDialog/ImageDialog.astro";
+import Sash from "./sash/Sash.astro";
+
+const { hasSidebar, toc } = Astro.locals.starlightRoute;
+const pluginConfig = Astro.locals.starlightFluent;
+---
+
+<DefaultPageFrame {...Astro.props}>
+  <slot />
+  {pluginConfig.features.resizablePanels && hasSidebar && (
+    <Sash
+      {...sashProperties.sidebar}
+      anchor="--fluent-sash-sidebar"
+      side="end"
+      label={Astro.locals.t("sidebarNav.accessibleLabel")}
+    />
+  )}
+  {pluginConfig.features.resizablePanels && toc && (
+    <Sash
+      {...sashProperties.toc}
+      anchor="--fluent-sash-toc"
+      side={pluginConfig.layout.toc.position === "left" ? "end" : "start"}
+      label={Astro.locals.t("tableOfContents.onThisPage")}
+    />
+  )}
+  <slot name="header" slot="header" />
+  <slot name="sidebar" slot="sidebar" />
+</DefaultPageFrame>
+{pluginConfig.features.enhancedTables && <Dialog />}
+{pluginConfig.features.enhancedImages && <ImageDialog />}

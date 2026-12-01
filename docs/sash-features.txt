@@ -1,0 +1,52 @@
+SASH - FUNZIONALITA IMPLEMENTATE
+=================================
+
+PANORAMICA
+----------
+Il sash e una maniglia riutilizzabile per ridimensionare un pannello orizzontalmente. Il controller non dipende da nomi di pannello come "sidebar" o "toc", ne dalla presenza di `.main-pane`: usa la custom property CSS del caller come identita del pannello e chiave della larghezza.
+
+CONFIGURAZIONE DEL CALLER
+-------------------------
+Ogni sash riceve:
+- `property`: custom property CSS che controlla la larghezza del pannello.
+- `min` e `max`: limiti in rem, convertiti in pixel usando il font-size corrente della root.
+- `anchor`: nome CSS dell'anchor a cui posizionare la maniglia.
+- `side`: lato `start` o `end` dell'anchor; determina posizione e direzione del resize.
+- `label`: nome accessibile del separatore.
+
+Sidebar e TOC usano attualmente `min: 12` e `max: 20` rem. Proprietà CSS duplicate, limiti mancanti o vuoti, valori non numerici e intervalli non validi non vengono registrati.
+
+LIMITI E MISURAZIONE
+--------------------
+La larghezza desiderata viene limitata a `[min, max]` per ogni pannello. Il limite non dipende dalla larghezza del viewport o da un elemento di layout specifico. I default CSS sono misurati per esporre i valori ARIA e per il drag, ma non diventano preferenze salvate finche l'utente non modifica la larghezza.
+
+INTERAZIONE
+-----------
+- Trascinamento con puntatore e pointer capture.
+- Il drag e limitato al mouse primario; pointercancel annulla la preview e mantiene l'override precedente.
+- Doppio clic: reset al valore base del caller/CSS.
+- Perdita del pointer capture e blur della finestra: completano il drag.
+- Il verso del resize tiene conto del lato dello sash e della direzione LTR/RTL.
+- Il cursore riflette il verso consentito ai limiti minimi e massimi.
+
+STATO E PERSISTENZA
+-------------------
+Gli override espliciti sono salvati in localStorage con la chiave `starlight-fluent:panel-widths:v2`, usando la custom property come chiave JSON. Le larghezze predefinite o soltanto misurate non vengono salvate; il reset rimuove l'override e lascia riemergere il valore base.
+
+Al caricamento, uno script inline ripristina gli override prima del rendering e li limita ai bounds del sash. Il controller mantiene anche una copia in memoria: se localStorage non e disponibile, il resize continua a funzionare e la preferenza sopravvive alla navigazione Astro nello stesso documento. Gli eventi `storage` sincronizzano le modifiche provenienti da altre schede e gestiscono anche la cancellazione dello storage.
+
+VISIBILITA, ANCHOR E LIFECYCLE
+------------------------------
+Un sash e attivo solo quando il suo anchor CSS corrisponde a un unico elemento nel `.page`, il lato e valido e il pannello ha dimensioni positive ed e visibile. Anchor mancanti o ambigui lasciano la maniglia nascosta.
+
+`ResizeObserver` segue le dimensioni degli elementi agganciati; il resize della finestra aggiorna anche direzione e font-size root. La visibilità dello sash viene aggiornata quando cambia la geometria del pannello. Binding e configurazione si aggiornano al successivo lifecycle Astro. Gli aggiornamenti di larghezza, ARIA e cursore sono accorpati per animation frame.
+
+Su `astro:before-swap` il controller rilascia listener e observer e applica gli override al documento entrante; su `astro:page-load` inizializza i nuovi sash. Gli handler per pannello hanno cleanup indipendente, cosi i binding sostituiti non lasciano listener attivi.
+
+ACCESSIBILITA
+-------------
+La maniglia usa il ruolo `separator` e pubblica `aria-controls`, `aria-valuemin`, `aria-valuemax`, `aria-valuenow` e `aria-valuetext`. La V2 non e focalizzabile da tastiera e, in questo scope, non implementa shortcut.
+
+REQUISITO CSS
+-------------
+Il posizionamento usa CSS Anchor Positioning (`position-anchor` e `anchor()`). Il browser deve supportare queste proprieta per posizionare correttamente la maniglia.

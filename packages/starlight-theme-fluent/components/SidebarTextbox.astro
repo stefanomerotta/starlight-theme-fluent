@@ -1,0 +1,155 @@
+---
+import { Icon } from "@astrojs/starlight/components";
+
+const t = Astro.locals.t;
+const filterLabel = t("starlightFluent.sidebarFilter.label");
+---
+
+<div class="fluent-sidebar-textbox" data-no-matches-label={t("starlightFluent.sidebarFilter.noMatches")}>
+  <div class="filter-field">
+    <Icon name="magnifier" size="0.875rem" />
+    <input
+      id="sidebar-filter"
+      type="search"
+      aria-label={filterLabel}
+      placeholder={filterLabel}
+      autocomplete="off"
+    />
+    <button type="button" aria-label={t("starlightFluent.sidebarFilter.clear")} hidden>
+      <Icon name="close" size="1rem" />
+    </button>
+  </div>
+  <div class="filter-status" role="status"></div>
+</div>
+
+<script>
+  const initialized = new WeakSet<HTMLInputElement>();
+
+  function initializeSidebarFilters() {
+    for (const field of document.querySelectorAll<HTMLElement>(".fluent-sidebar-textbox")) {
+      const input = field.querySelector("input");
+      const clearButton = field.querySelector("button");
+      const status = field.querySelector(".filter-status");
+      const menu = field.nextElementSibling?.querySelector<HTMLUListElement>(".top-level");
+      if (!input || !clearButton || !status || !menu || initialized.has(input)) continue;
+      initialized.add(input);
+
+      const openStates = new Map<HTMLDetailsElement, boolean>();
+      const items = [...menu.querySelectorAll("li")].reverse();
+
+      function updateFilter() {
+        const query = input!.value.trim().toLocaleLowerCase();
+        clearButton!.hidden = input!.value.length === 0;
+
+        if (!query) {
+          for (const item of items) item.hidden = false;
+          for (const [group, wasOpen] of openStates) group.open = wasOpen;
+          openStates.clear();
+          status!.textContent = "";
+          return;
+        }
+
+        let matches = 0;
+        for (const item of items) {
+          const group = item.querySelector<HTMLDetailsElement>(":scope > details");
+          if (group) {
+            if (!openStates.has(group)) openStates.set(group, group.open);
+            item.hidden = !group.querySelector(":scope > ul > li:not([hidden])");
+            group.open = !item.hidden;
+          } else {
+            const title = item.querySelector(":scope > a > span")?.textContent ?? "";
+            item.hidden = !title.toLocaleLowerCase().includes(query);
+            if (!item.hidden) matches++;
+          }
+        }
+        status!.textContent = matches ? "" : field.dataset.noMatchesLabel ?? "";
+      }
+
+      const clear = () => {
+        input.value = "";
+        updateFilter();
+        input.focus();
+      };
+
+      input.addEventListener("input", updateFilter);
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && input.value) {
+          event.preventDefault();
+          clear();
+        }
+      });
+      clearButton.addEventListener("click", clear);
+      updateFilter();
+    }
+  }
+
+  initializeSidebarFilters();
+  document.addEventListener("astro:page-load", initializeSidebarFilters);
+</script>
+
+<style lang="scss">
+  @use "../styles/tokens" as tokens;
+
+  @layer fluent.theme {
+    .fluent-sidebar-textbox {
+      padding-inline: var(--sl-sidebar-pad-x);
+    }
+
+    .filter-field {
+      display: flex;
+      align-items: center;
+      gap: tokens.spacing(xs);
+      padding-inline: tokens.spacing(s);
+      @include tokens.border();
+      background: var(--sl-color-bg-nav);
+      color: var(--sl-color-gray-2);
+      font-size: var(--sl-text-sm);
+
+      &:hover,
+      &:focus-within {
+        border-color: var(--sl-color-accent-high);
+      }
+    }
+
+    input {
+      flex: 1;
+      min-inline-size: 0;
+      min-block-size: 2rem;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: var(--sl-color-text);
+      font: inherit;
+
+      &::-webkit-search-cancel-button {
+        appearance: none;
+      }
+    }
+
+    button {
+      place-items: center;
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      padding: 0;
+      border: 0;
+      border-radius: tokens.radius();
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+
+      &:not([hidden]) {
+        display: grid;
+      }
+
+      &:hover {
+        background: var(--sl-color-gray-6);
+      }
+    }
+
+    .filter-status:not(:empty) {
+      margin-block-start: tokens.spacing(s);
+      color: var(--sl-color-gray-2);
+      font-size: var(--sl-text-sm);
+    }
+  }
+</style>

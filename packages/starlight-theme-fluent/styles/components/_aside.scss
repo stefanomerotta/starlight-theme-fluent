@@ -1,0 +1,18 @@
+@use "sass:map";
+@use "../tokens" as tokens;
+
+aside.starlight-aside {
+  --fluent-border-color: color-mix(in srgb, var(--sl-color-asides-text-accent) 40%, transparent);
+
+  @include tokens.border($radius: lg, $colorVar: --sl-color-asides-border);
+
+  .starlight-aside__title {
+    font-size: var(--sl-font-system);
+  }
+
+  &--tip {
+    --sl-color-asides-text-accent: var(--sl-color-green-high);
+    --sl-color-asides-border: var(--sl-color-green);
+    background-color: var(--sl-color-green-low);
+  }
+}

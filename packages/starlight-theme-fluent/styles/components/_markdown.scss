@@ -1,0 +1,44 @@
+@use "../tokens" as tokens;
+@use "../shared/button" as button;
+
+.sl-markdown-content {
+  /*----------------------------- Details -----------------------------*/
+  details {
+    position: relative;
+    border: none;
+
+    &::before {
+      content: "";
+      display: block;
+      position: absolute;
+      left: calc(tokens.stroke(thicker) / -2);
+      top: 0;
+      bottom: 0;
+      width: tokens.stroke(thicker);
+      border-width: tokens.stroke(thicker);
+      border-radius: tokens.radius(circular);
+      background: var(--sl-details-border-color);
+    }
+
+    &:hover::before {
+      background: var(--sl-details-border-color--hover);
+    }
+  }
+
+  /*--------------------------- Buttons ---------------------------*/
+  :where(button) {
+    @include button.button;
+
+    &.primary {
+      @include button.button-primary;
+    }
+
+    &.secondary {
+      @include button.button-secondary;
+    }
+
+    &.minimal {
+      @include button.button-minimal;
+    }
+  }
+}

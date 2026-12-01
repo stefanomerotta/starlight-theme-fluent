@@ -1,0 +1,37 @@
+---
+interface Props {
+  label: string;
+  anchor: `--${string}`;
+  side: "start" | "end";
+  property: `--${string}`;
+  min: number;
+  max: number;
+}
+
+const { label, anchor, side, property, min, max } = Astro.props;
+---
+
+<div
+  class="fluent-sash"
+  data-side={side}
+  data-property={property}
+  data-min={min}
+  data-max={max}
+  style={{ "--fluent-sash-anchor": anchor }}
+  role="separator"
+  aria-orientation="vertical"
+  aria-label={label}
+  hidden
+></div>
+
+<script>
+  import './sash';
+</script>
+
+<style lang="scss">
+  @use "sass:meta";
+
+  @layer fluent.theme {
+    @include meta.load-css("./sash");
+  }
+</style>

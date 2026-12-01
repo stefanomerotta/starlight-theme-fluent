@@ -1,0 +1,135 @@
+:root {
+  --sl-font-system:
+    "Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
+  --sl-font-system-mono: Consolas, "Courier New", Courier, monospace;
+
+  --fluent-layout-spacing: 6px;
+  --fluent-layout-border-radius: 6px;
+  --fluent-layout-shadow: var(--sl-shadow-md);
+
+  --fluent-border-radius-sm: 6px;
+  --fluent-border-radius-lg: 6px;
+  --fluent-toc-width: 18.75rem;
+
+  --fluent-sash-color: var(--sl-color-text-accent);
+  --fluent-sash-size: var(--fluent-layout-spacing);
+
+  --fluent-border-color: var(--sl-color-gray-5);
+
+  --fluent-glow:
+    0 0 8px 2px rgb(from var(--sl-color-white) r g b / 0.25), 0 0 24px 6px rgb(from var(--sl-color-white) r g b / 0.15);
+
+  --sl-nav-height: 3rem;
+  --sl-z-index-navbar: 0;
+
+  --sl-shadow-sm: none;
+  --sl-shadow-md: 0 0 2px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.14);
+  --sl-shadow-lg: 0 0 2px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.14);
+
+  --sl-color-bg: var(--sl-color-gray-6);
+  --sl-color-bg-nav: var(--sl-color-black);
+  --sl-color-bg-sidebar: color-mix(in srgb, var(--sl-color-bg-nav) 50%, var(--sl-color-bg) 50%);
+
+  --sl-color-hairline: var(--fluent-border-color);
+
+  --sl-color-blue: #0f6cdb;
+  --sl-color-blue-low: #ebf3fc;
+  --sl-color-blue-high: #115ea3;
+
+  --sl-color-green: #107c10;
+  --sl-color-green-low: #f1faf1;
+  --sl-color-green-high: #0e700e;
+
+  --sl-color-purple: #8661c5;
+  --sl-color-purple-low: #efd9fd;
+  --sl-color-purple-high: #3b2e58;
+
+  --sl-color-orange: #f7630c;
+  --sl-color-orange-low: #fff9f5;
+  --sl-color-orange-high: #8a3707;
+
+  --sl-color-red: #bc2f32;
+  --sl-color-red-low: #fdf3f4;
+  --sl-color-red-high: #b10e1c;
+
+  --sl-badge-default-bg: var(--sl-color-accent-low);
+  --sl-badge-default-text: var(--sl-color-accent-high);
+  --sl-badge-default-border: var(--sl-color-accent);
+
+  --sl-badge-tip-bg: var(--sl-color-green-low);
+  --sl-badge-tip-text: var(--sl-color-green-high);
+  --sl-badge-tip-border: var(--sl-color-green);
+
+  --sl-badge-caution-bg: var(--sl-color-orange-low);
+  --sl-badge-caution-text: var(--sl-color-orange-high);
+  --sl-badge-caution-border: var(--sl-color-orange);
+
+  --sl-badge-danger-bg: var(--sl-color-red-low);
+  --sl-badge-danger-text: var(--sl-color-red-high);
+  --sl-badge-danger-border: var(--sl-color-red);
+
+  --sl-badge-success-bg: var(--sl-color-purple-low);
+  --sl-badge-success-text: var(--sl-color-purple-high);
+  --sl-badge-success-border: var(--sl-color-purple);
+
+  --sl-badge-note-bg: var(--sl-color-blue-low);
+  --sl-badge-note-text: var(--sl-color-blue-high);
+  --sl-badge-note-border: var(--sl-color-blue);
+}
+
+:root[data-theme="dark"] {
+  --fluent-border-color: var(--sl-color-gray-4);
+
+  --sl-shadow-md: 0 0 2px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.28);
+  --sl-shadow-lg: 0 0 2px rgba(0, 0, 0, 0.24), 0 4px 8px rgba(0, 0, 0, 0.28);
+
+  --sl-color-blue: #75b6e7;
+  --sl-color-blue-low: #004173;
+  --sl-color-blue-high: #9ccbee;
+
+  --sl-color-green: #7cbb7b;
+  --sl-color-green-low: #054b16;
+  --sl-color-green-high: #dff6dd;
+
+  --sl-color-purple: #9970d3;
+  --sl-color-purple-low: #3b2e58;
+  --sl-color-purple-high: #efd9fd;
+
+  --sl-color-orange: #f7630c;
+  --sl-color-orange-low: #4a1e04;
+  --sl-color-orange-high: #fdcfb4;
+
+  --sl-color-red: #e5a7a8;
+  --sl-color-red-low: #630001;
+  --sl-color-red-high: #fde7e9;
+}
+
+/* Dark mode colors. */
+:root {
+  --sl-color-accent-low: #10253b;
+  --sl-color-accent: #0d6bbc;
+  --sl-color-accent-high: #b2cbe9;
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #eeeeee;
+  --sl-color-gray-2: #c2c2c2;
+  --sl-color-gray-3: #8b8b8b;
+  --sl-color-gray-4: #585858;
+  --sl-color-gray-5: #383838;
+  --sl-color-gray-6: #272727;
+  --sl-color-black: #181818;
+}
+/* Light mode colors. */
+:root[data-theme="light"] {
+  --sl-color-accent-low: #c6d9ef;
+  --sl-color-accent: #116dbe;
+  --sl-color-accent-high: #113357;
+  --sl-color-white: #181818;
+  --sl-color-gray-1: #272727;
+  --sl-color-gray-2: #383838;
+  --sl-color-gray-3: #585858;
+  --sl-color-gray-4: #8b8b8b;
+  --sl-color-gray-5: #c2c2c2;
+  --sl-color-gray-6: #eeeeee;
+  --sl-color-gray-7: #f6f6f6;
+  --sl-color-black: #ffffff;
+}

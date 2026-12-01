@@ -1,0 +1,172 @@
+@use "../tokens" as tokens;
+
+$panels-gap: var(--fluent-layout-spacing);
+$border-radius: var(--fluent-layout-border-radius);
+$shadow: var(--fluent-layout-shadow);
+
+.page {
+  min-height: 100dvh;
+}
+
+// header
+header.header {
+  background: var(--sl-color-bg);
+  border: 0;
+}
+
+// left sidebar
+sl-sidebar-pane {
+  scrollbar-gutter: auto;
+  overflow: clip;
+  border: none;
+  border-radius: $border-radius;
+  box-shadow: $shadow;
+
+  .sidebar-content {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 0;
+    border-radius: $border-radius;
+
+    &::after {
+      content: none;
+    }
+  }
+}
+
+// content + toc
+.main-frame {
+  box-sizing: border-box;
+  overflow-y: hidden;
+  height: 100dvh;
+  padding-top: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height) + $panels-gap);
+  padding-bottom: $panels-gap;
+  padding-inline-start: calc(var(--sl-content-inline-start, 0px) + $panels-gap);
+  padding-inline-end: $panels-gap;
+
+  :root:not([data-has-toc]) & {
+    padding-top: var(--sl-nav-height);
+  }
+
+  > div.lg\:sl-flex {
+    box-sizing: border-box;
+    height: 100%;
+    display: flex;
+    container-type: inline-size;
+  }
+
+  // content
+  .main-pane {
+    background: var(--sl-color-bg-nav);
+    border-radius: $border-radius;
+    scrollbar-gutter: stable both-edges;
+    overflow-x: hidden;
+    overflow-y: auto;
+    flex-grow: 1;
+    box-shadow: $shadow;    
+
+    > main > .content-panel {
+      padding-inline: tokens.spacing(s);
+      container-type: inline-size;
+
+      & > .sl-container {
+        margin-inline: auto;
+      }
+    }
+  }
+
+  // toc
+  mobile-starlight-toc nav {
+    border-radius: $border-radius;
+    margin-inline: $panels-gap;
+    border: none;
+    box-shadow: $shadow;
+    top: var(--sl-nav-height);
+
+    summary {
+      border: none;
+    }
+
+    details {
+      height: var(--sl-mobile-toc-height);
+
+      .dropdown {
+        position: relative;
+        top: $panels-gap;
+        border: none;
+        border-radius: $border-radius;
+        box-shadow: var(--sl-shadow-lg);
+      }
+    }
+  }
+}
+
+@media (min-width: 50rem) {
+  sl-sidebar-pane {
+    background: none;
+    margin-bottom: $panels-gap;
+    padding-inline-start: $panels-gap;
+
+    .sidebar-content {
+      background: var(--sl-color-bg-sidebar);
+      border-radius: $border-radius;
+    }
+  }
+}
+
+@media (min-width: 72rem) {
+  :root[data-has-sidebar][data-has-toc] .main-pane {
+    --sl-content-margin-inline: auto auto;
+  }
+
+  .main-frame {
+    padding-top: var(--sl-nav-height);
+
+    .right-sidebar-container {
+      width: var(--fluent-toc-width);
+      margin-inline-start: $panels-gap;
+      flex-shrink: 0;
+
+      .right-sidebar {
+        border: none;
+        border-radius: $border-radius;
+        background: var(--sl-color-bg-nav);
+        position: relative;
+        padding-top: 0;
+        height: 100%;
+        overflow: hidden;
+        box-shadow: $shadow;
+
+        .right-sidebar-panel {
+          padding-inline: 0;
+          scrollbar-gutter: stable both-edges;
+          overflow: auto;
+          height: 100%;
+
+          .sl-container {
+            width: unset;
+            max-width: unset;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media print {
+  :root {
+    --fluent-layout-border-radius: 0;
+    --fluent-layout-spacing: 0;
+  }
+
+  .main-frame {
+    --sl-color-bg-nav: white;
+  }
+
+  .main-frame,
+  .main-frame > div.lg\:sl-flex,
+  .main-frame .main-pane {
+    height: auto;
+    overflow: visible;
+  }
+}

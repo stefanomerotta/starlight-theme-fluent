@@ -17,6 +17,16 @@
  *
  * Feel free to remove it and add your own customizations.
  */
-@layer fluent {
+
+ @layer fluent {
+  @layer theme, presets;
+ }
+
+@layer fluent.theme {
   @include meta.load-css('theme');
+  @include meta.load-css('index');
+}
+
+@layer fluent.presets {
+  @include meta.load-css('presets');
 }
