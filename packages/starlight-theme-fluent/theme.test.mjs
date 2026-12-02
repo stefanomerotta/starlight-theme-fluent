@@ -401,7 +401,7 @@ test('registers the sash layout alongside existing component overrides', () => {
   assert.equal(config.components.Header, './Header.astro')
 })
 
-test('defaults Expressive Code to the GitHub themes without overriding user choices', () => {
+test('defaults Expressive Code themes and terminal icon without overriding user choices', async () => {
   const expressiveCodeFor = (expressiveCode) => {
     let config
     starlightFluent().hooks['config:setup']({
@@ -411,10 +411,21 @@ test('defaults Expressive Code to the GitHub themes without overriding user choi
     })
     return config.expressiveCode
   }
-  assert.deepEqual(expressiveCodeFor(undefined), { themes: ['github-dark', 'github-light'] })
-  assert.deepEqual(expressiveCodeFor(true), { themes: ['github-dark', 'github-light'] })
-  assert.deepEqual(expressiveCodeFor({ tabWidth: 4 }), { tabWidth: 4, themes: ['github-dark', 'github-light'] })
-  assert.deepEqual(expressiveCodeFor({ themes: ['dracula'] }), { themes: ['dracula'] })
+  const svg = await readFile(new URL('./assets/terminal-icon.svg', import.meta.url), 'utf8')
+  const styleOverrides = { frames: { terminalIcon: `url("data:image/svg+xml,${encodeURIComponent(svg)}")` } }
+  assert.deepEqual(expressiveCodeFor(undefined), { themes: ['github-dark', 'github-light'], styleOverrides })
+  assert.deepEqual(expressiveCodeFor(true), { themes: ['github-dark', 'github-light'], styleOverrides })
+  assert.deepEqual(expressiveCodeFor({ tabWidth: 4 }), { tabWidth: 4, themes: ['github-dark', 'github-light'], styleOverrides })
+  assert.deepEqual(expressiveCodeFor({ themes: ['dracula'] }), { themes: ['dracula'], styleOverrides })
+  assert.deepEqual(expressiveCodeFor({ styleOverrides: { borderColor: 'red', frames: { terminalTitlebarDotsOpacity: '0.5' } } }), {
+    themes: ['github-dark', 'github-light'],
+    styleOverrides: { borderColor: 'red', frames: { ...styleOverrides.frames, terminalTitlebarDotsOpacity: '0.5' } },
+  })
+  const customOverrides = { borderColor: 'red', frames: { terminalIcon: 'url(custom.svg)', terminalTitlebarDotsOpacity: '0.5' } }
+  assert.deepEqual(expressiveCodeFor({ styleOverrides: customOverrides }), {
+    themes: ['github-dark', 'github-light'],
+    styleOverrides: customOverrides,
+  })
   assert.equal(expressiveCodeFor(false), false)
 })
 

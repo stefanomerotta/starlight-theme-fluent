@@ -1,5 +1,5 @@
 import type { StarlightPlugin } from "@astrojs/starlight/types";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { createPanelWidthsHeadScript } from "./components/sash/sash.ts";
 import { sashProperties } from "./components/sash/sashProperties.ts";
@@ -102,7 +102,19 @@ export default function starlightFluent(options: ThemeOptions = {}): StarlightPl
         const expressiveCode =
           config.expressiveCode === false
             ? false
-            : { ...userExpressiveCode, themes: userExpressiveCode.themes ?? ["github-dark", "github-light"] };
+            : {
+                ...userExpressiveCode,
+                themes: userExpressiveCode.themes ?? ["github-dark", "github-light"],
+                styleOverrides: {
+                  ...userExpressiveCode.styleOverrides,
+                  frames: {
+                    terminalIcon: `url("data:image/svg+xml,${encodeURIComponent(
+                      readFileSync(new URL("./assets/terminal-icon.svg", import.meta.url), "utf8")
+                    )}")`,
+                    ...userExpressiveCode.styleOverrides?.frames
+                  }
+                }
+              };
 
         updateConfig({
           components,

@@ -30,7 +30,7 @@ starlight-tabs {
       &::after {
         position-anchor: --fluent-active-tab;
         print-color-adjust: exact;
-        
+
         content: "";
         position: absolute;
         bottom: 0;
@@ -38,10 +38,15 @@ starlight-tabs {
         right: anchor(right);
         height: tokens.stroke(thicker);
         background: var(--sl-color-text-accent);
+        border-radius: tokens.radius(circular);
 
         transition:
-          left tokens.duration(slow) ease,
-          right tokens.duration(slow) ease;
+          left tokens.duration(slow) ease allow-discrete,
+          right tokens.duration(slow) ease allow-discrete;
+
+        @media (prefers-reduced-motion: reduce) {
+          transition: none;
+        }
       }
     }
   }

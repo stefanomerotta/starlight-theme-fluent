@@ -8,6 +8,8 @@ Readers can make code blocks use the full page width from the [Settings Panel](/
 
 Syntax highlighting uses the `github-dark` and `github-light` themes by default, following the site color scheme. To use other themes, set [`expressiveCode.themes`](https://starlight.astro.build/reference/configuration/#expressivecode) in the Starlight configuration or in `ec.config.mjs`.
 
+Terminal frames use the Fluent terminal icon by default. You can override it with Expressive Code's `styleOverrides.frames.terminalIcon` setting.
+
 ## Simple code block
 
 ```js
