@@ -29,6 +29,6 @@
   "bugs": "https://github.com/stefanomerotta/starlight-theme-fluent/issues",
   "devDependencies": {
     "@playwright/test": "^1.65.1",
-    "sass-embedded": "^1.108.1"
+    "sass": "^1.108.2"
   }
 }

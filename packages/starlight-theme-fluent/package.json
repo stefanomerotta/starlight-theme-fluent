@@ -1,6 +1,6 @@
 {
   "name": "starlight-theme-fluent",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "license": "MIT",
   "description": "Starlight theme inspired by Microsoft Fluent2 design system",
   "author": "stefanomerotta",
@@ -17,11 +17,18 @@
   },
   "devDependencies": {
     "@astrojs/starlight": "^0.42.10",
-    "astro": "^7.4.8"
+    "astro": "^7.4.8",
+    "sass": "^1.108.2"
   },
   "peerDependencies": {
     "@astrojs/starlight": ">=0.42",
+    "sass": ">=1.70.0",
     "sass-embedded": ">=1.70.0"
+  },
+  "peerDependenciesMeta": {
+    "sass-embedded": {
+      "optional": true
+    }
   },
   "publishConfig": {
     "access": "public"

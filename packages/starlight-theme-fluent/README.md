@@ -30,11 +30,13 @@ A [Starlight](https://starlight.astro.build/) theme inspired by Microsoft's Flue
 
 ## Setup
 
-With an existing Starlight project, install the theme and its Sass peer dependency:
+With an existing Starlight project, install the theme:
 
 ```sh
-npm install starlight-theme-fluent sass-embedded
+npm install starlight-theme-fluent
 ```
+
+npm and pnpm automatically install the `sass` peer dependency; with Yarn, add it explicitly (`yarn add starlight-theme-fluent sass`). `sass` is a pure JavaScript compiler that works everywhere, including browser-based environments such as StackBlitz. For faster local builds, you can optionally install `sass-embedded` too: Vite uses it in place of `sass` when it is installed. Avoid `sass-embedded` in environments that cannot run native binaries, such as StackBlitz.
 
 Add the plugin to `astro.config.mjs`:
 
@@ -57,7 +59,7 @@ See the [getting started guide](https://stefanomerotta.github.io/starlight-theme
 
 ## Documentation site
 
-The [documentation site](https://stefanomerotta.github.io/starlight-theme-fluent/) is built from `docs/` and deployed to GitHub Pages by the **Deploy docs to GitHub Pages** workflow. To enable it, select **GitHub Actions** under **Settings → Pages → Source** in the repository.
+The [documentation site](https://stefanomerotta.github.io/starlight-theme-fluent/) is built from `docs/` and deployed to GitHub Pages by the **Deploy docs to GitHub Pages** workflow.
 
 ## Feedback
 

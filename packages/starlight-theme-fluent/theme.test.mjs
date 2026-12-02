@@ -23,7 +23,7 @@ const sassConfigValues = `
 `
 
 test('configures Sass with the selected theme options', async () => {
-  const sass = await import('sass-embedded')
+  const sass = await import('sass')
   const url = new URL('./styles/__generated-entrypoint.scss', import.meta.url)
   for (const [options, expected] of [
     [{}, 'splitted splitted right normal squared content-only islands true true true true'],
@@ -81,7 +81,7 @@ test('resolves nested layout and feature defaults', () => {
 })
 
 test('applies the selected panels preset styles', async () => {
-  const sass = await import('sass-embedded')
+  const sass = await import('sass')
   const url = new URL('./styles/__generated-entrypoint.scss', import.meta.url)
   for (const [panels, enabled] of [['islands', false], ['standard', true]]) {
     const source = createSassEntrypoint(fileURLToPath(url), { layout: { panels } })
@@ -92,7 +92,7 @@ test('applies the selected panels preset styles', async () => {
 })
 
 test('configures corner radii independently from shadow presets', async () => {
-  const sass = await import('sass-embedded')
+  const sass = await import('sass')
   const url = new URL('./styles/__generated-entrypoint.scss', import.meta.url)
   for (const corners of ['rounded', 'squared']) {
     for (const shadows of ['none', 'content-only', 'all']) {
@@ -171,7 +171,7 @@ test('marks only image links with #lightbox as dialog sources', () => {
 })
 
 test('keeps lightbox images contained and places the magnifier on the image', async () => {
-  const sass = await import('sass-embedded')
+  const sass = await import('sass')
   const { css } = await sass.compileAsync(fileURLToPath(new URL('./styles/components/_image.scss', import.meta.url)))
   assert.match(css, /\.fluent-image\s*\{[^}]*position: relative;[^}]*display: inline-flex;[^}]*cursor: zoom-in/s)
   assert.match(css, /\.fluent-image::before\s*\{[^}]*position: absolute;[^}]*inset-block-end: 4px;[^}]*inset-inline-end: 4px;[^}]*width: 40px;[^}]*height: 40px/s)
@@ -181,7 +181,7 @@ test('keeps lightbox images contained and places the magnifier on the image', as
 })
 
 test('positions the dialog close control outside the surface', async () => {
-  const sass = await import('sass-embedded')
+  const sass = await import('sass')
   const { css } = await sass.compileAsync(fileURLToPath(new URL('./components/dialog/dialog.scss', import.meta.url)))
   const { css: imageCss } = await sass.compileAsync(fileURLToPath(new URL('./components/imageDialog/imageDialog.scss', import.meta.url)))
   assert.doesNotMatch(css, /:root|--sl-shadow-md\s*:/)
@@ -292,7 +292,7 @@ test('registers only enabled Markdown enhancements and panel resizing', () => {
 })
 
 test('declares theme layout tokens and resolves their CSS references', async () => {
-  const sass = await import('sass-embedded')
+  const sass = await import('sass')
   const { css } = await sass.compileAsync(fileURLToPath(new URL('./styles/fluent.scss', import.meta.url)))
   assert.match(css, /:root\s*\{[^}]*--fluent-layout-spacing: 6px/)
   assert.match(css, /--fluent-layout-shadow: var\(--sl-shadow-md\)/)
@@ -364,7 +364,7 @@ test('generates the configured stylesheet in the Astro codegen directory', async
     const configPath = relative(directory, fileURLToPath(new URL('./styles/_config.scss', import.meta.url))).replaceAll('\\', '/')
     await writeFile(join(directory, 'consumer.scss'), `@use ${JSON.stringify(configPath)} as config; .consumer { value: ${sassConfigValues}; }`)
     await writeFile(file, `${source}@use './consumer.scss';\n`)
-    const sass = await import('sass-embedded')
+    const sass = await import('sass')
     const { css } = await sass.compileAsync(file)
     assert.match(css, /@layer starlight, fluent/)
     assert.match(css, /value: merged splitted left normal squared content-only standard true false false true;/)
@@ -464,7 +464,7 @@ test('ties the panel width script to the PageFrame override', () => {
 })
 
 test('keeps sash styles independent from the Starlight layout', async () => {
-  const sass = await import('sass-embedded')
+  const sass = await import('sass')
   const { css } = await sass.compileAsync(fileURLToPath(new URL('./components/sash/sash.scss', import.meta.url)))
   assert.match(css, /\.fluent-sash\s*\{[^}]*width: var\(--fluent-sash-size\)/s)
   assert.doesNotMatch(css, /\.main-pane|data-property=--fluent-toc-width|anchor\(--fluent-sash-/)
@@ -474,7 +474,7 @@ test('keeps sash styles independent from the Starlight layout', async () => {
 })
 
 test('keeps only shared sash variables in the default stylesheet', async () => {
-  const sass = await import('sass-embedded')
+  const sass = await import('sass')
   const { css } = await sass.compileAsync(fileURLToPath(new URL('./styles/fluent.scss', import.meta.url)))
   const { css: sashCss } = await sass.compileAsync(fileURLToPath(new URL('./components/sash/sash.scss', import.meta.url)))
   const script = await readFile(new URL('./components/sash/sash.ts', import.meta.url), 'utf8')
@@ -496,7 +496,7 @@ test('keeps only shared sash variables in the default stylesheet', async () => {
 })
 
 test('rejects removed token variants in Sass helpers', async () => {
-  const sass = await import('sass-embedded')
+  const sass = await import('sass')
   const url = new URL('./styles/__typography-test.scss', import.meta.url)
   for (const [call, error] of [
     ['spacing(xl)', /Unsupported spacing: xl/],
@@ -510,7 +510,7 @@ test('rejects removed token variants in Sass helpers', async () => {
 })
 
 test('maps LinkButton typography, appearances and states to Fluent CSS tokens', async () => {
-  const sass = await import('sass-embedded')
+  const sass = await import('sass')
   const { css } = await sass.compileAsync(fileURLToPath(new URL('./styles/components/_linkButton.scss', import.meta.url)))
   const rule = (selector) => {
     const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
