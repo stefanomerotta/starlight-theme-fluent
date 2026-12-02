@@ -1,1 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="0.9em" font-size="90">🎨</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 240 240" fill="none">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#6ce8f4"/>
+      <stop offset=".48" stop-color="#188fe6"/>
+      <stop offset="1" stop-color="#3653d6"/>
+    </linearGradient>
+    <linearGradient id="violet" x1=".1" y1="0" x2=".85" y2="1">
+      <stop stop-color="#37bce9"/>
+      <stop offset=".5" stop-color="#475cdd"/>
+      <stop offset="1" stop-color="#a24bd3"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#c5f8fa"/>
+      <stop offset=".5" stop-color="#51c5f2"/>
+      <stop offset="1" stop-color="#5a73e9"/>
+    </linearGradient>
+    <linearGradient id="lilac" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#9adfff"/>
+      <stop offset=".5" stop-color="#6e91ef"/>
+      <stop offset="1" stop-color="#c28de8"/>
+    </linearGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="180%" height="190%">
+      <feDropShadow dx="0" dy="9" stdDeviation="9" flood-color="#3d52a2" flood-opacity=".18"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#3d52a2" flood-opacity=".1"/>
+    </filter>
+  </defs>
+  <g transform="translate(20 20)" filter="url(#shadow)">
+    <path d="M100 18C110 60 118 76 150 100C118 99 104 109 100 130C96 109 82 99 50 100C82 76 90 60 100 18Z" fill="url(#ice)"/>
+    <path d="M182 100C140 110 124 118 100 150C101 118 91 104 70 100C91 96 101 82 100 50C124 82 140 90 182 100Z" fill="url(#blue)" opacity=".94"/>
+    <path d="M100 182C90 140 82 124 50 100C82 101 96 91 100 70C104 91 118 101 150 100C118 124 110 140 100 182Z" fill="url(#violet)" opacity=".93"/>
+    <path d="M18 100C60 90 76 82 100 50C99 82 109 96 130 100C109 104 99 118 100 150C76 118 60 110 18 100Z" fill="url(#lilac)" opacity=".9"/>
+    <path d="M100 78L108 92L122 100L108 108L100 122L92 108L78 100L92 92Z" fill="#fff" fill-opacity=".92"/>
+  </g>
+</svg>

@@ -1,23 +1,34 @@
 ---
 title: starlight-fluent
-description: Starlight theme inspired by Microsoft Fluent2 design system
+description: A Fluent 2-inspired Starlight theme with flexible layouts, resizable panels, and enhanced Markdown.
 head:
   - tag: title
-    content: starlight-fluent
+    content: Starlight Fluent
   - tag: style
     content: |
-      .hero-html {
-        --size: 12rem;
-        font-size: var(--size);
-        justify-content: center;
-        line-height: var(--size);
+      .preset-previews [data-preset-theme="dark"] {
+        margin-top: 0;
+      }
+
+      .preset-previews [data-preset-theme="light"] {
+        display: none;
+      }
+
+      html[data-theme="light"] .preset-previews [data-preset-theme="light"] {
+        display: block;
+      }
+
+      html[data-theme="light"] .preset-previews [data-preset-theme="dark"] {
+        display: none;
       }
 template: splash
 editUrl: false
 hero:
-  tagline: Starlight theme inspired by Microsoft Fluent2 design system
+  title: Starlight Fluent
+  tagline: A Fluent 2-inspired theme for Starlight. Flexible layouts, thoughtful details, and more room for your content.
   image:
-    html: '🎨'
+    file: ../../assets/fluent-logo.svg
+    alt: A prismatic star with overlapping blue, cyan, and violet facets.
   actions:
     - text: Get Started
       link: ./start-here/getting-started/
@@ -30,9 +41,115 @@ hero:
 
 import { Card, CardGrid } from '@astrojs/starlight/components'
 
+## More than a fresh coat of paint
+
+Fluent-inspired surfaces meet practical tools for navigating, reading, and exploring your documentation.
+
+<CardGrid>
+  <Card title="Fluent, your way" icon="star">
+    Combine island or continuous panels, rounded or squared corners, and shadow presets. Position the table of contents and configure its desktop and mobile layouts independently.
+
+    [Explore layout options](/customizations/configuration-options/)
+  </Card>
+  <Card title="Resizable panels" icon="right-arrow">
+    Give navigation the space it needs. Drag the sidebar and desktop table of contents to resize them; your widths are remembered across visits.
+
+    [See panel resizing](/customizations/panel-resize/)
+  </Card>
+  <Card title="Find pages faster" icon="open-book">
+    Narrow down the sidebar with a built-in title filter, keeping the navigation focused on the pages you need.
+
+    [Try the sidebar filter](/customizations/sidebar-filter/)
+  </Card>
+  <Card title="Tables without the squeeze" icon="puzzle">
+    Scroll wide tables or open them in an expanded dialog, without leaving the page or losing your place.
+
+    [Explore enhanced tables](/customizations/tables/)
+  </Card>
+  <Card title="A closer look at images" icon="seti:image">
+    Turn selected Markdown images into lightboxes with zoom, pan, and reset. Keep ordinary images unchanged.
+
+    [Explore image lightboxes](/customizations/images/)
+  </Card>
+  <Card title="Saved reading preferences" icon="setting">
+    Let readers give tables and code blocks the full page width. Preferences persist between visits and stay in sync across open tabs.
+
+    [Discover the Settings panel](/customizations/settings-panel/)
+  </Card>
+</CardGrid>
+
+## One theme, familiar possibilities
+
+Start with a look inspired by your favorite tools, then make it your own. These presets are **configuration recipes**, not built-in named modes. Select a preview to take a closer look.
+
+<div class="preset-previews">
+<CardGrid>
+  <Card title="VS Code">
+    <div data-preset-theme="light">
+      [![VS Code-inspired documentation with squared panels and a right-hand table of contents](/presets/vscode-light.jpg)](#lightbox)
+    </div>
+    <div data-preset-theme="dark" >
+      [![VS Code-inspired documentation with squared panels and a right-hand table of contents](/presets/vscode-dark.jpg)](#lightbox)
+    </div>
+    A familiar workspace with crisp edges and blue accents.
+    [View the configuration](/customizations/presets/#vs-code)
+  </Card>
+  <Card title="OneNote">
+    <div data-preset-theme="light">
+      [![OneNote-inspired documentation with purple accents and a left-hand table of contents](/presets/onenote-outlook-light.jpg)](#lightbox)
+    </div>
+    <div data-preset-theme="dark">
+      [![OneNote-inspired documentation with purple accents and a left-hand table of contents](/presets/onenote-outlook-dark.jpg)](#lightbox)
+    </div>
+    Notebook-inspired navigation with a quieter sidebar.
+    [View the configuration](/customizations/presets/#onenote)
+  </Card>
+  <Card title="Copilot">
+    <div data-preset-theme="light">
+      [![Copilot-inspired documentation with rounded corners and continuous surfaces](/presets/copilot-light.jpg)](#lightbox)
+    </div>
+    <div data-preset-theme="dark">
+      [![Copilot-inspired documentation with rounded corners and continuous surfaces](/presets/copilot-dark.jpg)](#lightbox)
+    </div>
+    Rounded details, a neutral palette, and a focused reading area.
+    [View the configuration](/customizations/presets/#copilot)
+  </Card>
+  <Card title="Microsoft Learn">
+    <div data-preset-theme="light">
+      [![Microsoft Learn-inspired documentation with a continuous layout and a right-hand table of contents](/presets/ms-learn-light.jpg)](#lightbox)
+    </div>
+    <div data-preset-theme="dark">
+      [![Microsoft Learn-inspired documentation with a continuous layout and a right-hand table of contents](/presets/ms-learn-dark.jpg)](#lightbox)
+    </div>
+    A straightforward, shadow-free layout that puts content first.
+    [View the configuration](/customizations/presets/#microsoft-learn)
+  </Card>
+    <Card title="Fluent 2">
+    <div data-preset-theme="light">
+      [![Fluent 2-inspired documentation with separated panels and soft shadows](/presets/fluent2-light.jpg)](#lightbox)
+    </div>
+    <div data-preset-theme="dark">
+      [![Fluent 2-inspired documentation with separated panels and soft shadows](/presets/fluent2-dark.jpg)](#lightbox)
+    </div>
+    Distinct surfaces, subtle depth, and room to breathe.
+    [View the configuration](/customizations/presets/#fluent-2)
+  </Card>
+  <Card title="Your Own">
+    <div data-preset-theme="light">
+      [![Your Own layout with rounded corners, shadows, and a merged table of contents](/presets/your-own-light.jpg)](#lightbox)
+    </div>
+    <div data-preset-theme="dark">
+      [![Your Own layout with rounded corners, shadows, and a merged table of contents](/presets/your-own-dark.jpg)](#lightbox)
+    </div>
+    Not quite your vibe? Make it yours with fully customized colors and layouts. Your theme, your rules.
+    [View the configuration](/customizations/presets/#your-own)
+  </Card>
+</CardGrid>
+</div>
+
 ## Next steps
 
-<CardGrid stagger>
+<CardGrid>
   <Card title="Install the theme" icon="puzzle">
     Check the [getting started guide](/start-here/getting-started/) for installation instructions.
   </Card>

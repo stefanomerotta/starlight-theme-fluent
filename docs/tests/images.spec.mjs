@@ -1,5 +1,40 @@
 import { expect, test } from '@playwright/test'
 
+test('homepage preset previews and lightboxes follow the site theme', async ({ page }) => {
+  const files = {
+    light: ['vscode-light.jpg', 'onenote-outlook-light.jpg', 'copilot-light.jpg', 'ms-learn-light.jpg', 'fluent2-light.jpg', 'your-own-light.jpg'],
+    dark: ['vscode-dark.jpg', 'onenote-outlook-dark.jpg', 'copilot-dark.jpg', 'ms-learn-dark.jpg', 'fluent2-dark.jpg', 'your-own-dark.jpg'],
+  }
+  await page.addInitScript(() => localStorage.setItem('starlight-theme', 'dark'))
+  await page.goto('./')
+  const dialog = page.locator('[data-fluent-image-dialog]')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
+  await expect(page.locator('.preset-previews [data-preset-theme="dark"]:visible')).toHaveCount(6)
+
+  for (const theme of ['dark', 'light', 'dark']) {
+    await page.locator(`fluent-theme-toggle button[data-theme-value="${theme}"]`).click()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
+    const active = page.locator(`.preset-previews [data-preset-theme="${theme}"]`)
+    const inactive = page.locator(`.preset-previews [data-preset-theme="${theme === 'light' ? 'dark' : 'light'}"]`)
+    await expect(active).toHaveCount(6)
+    await expect(inactive).toHaveCount(6)
+    for (let index = 0; index < 6; index++) {
+      await expect(active.nth(index)).toBeVisible()
+      await expect(inactive.nth(index)).toBeHidden()
+      if (theme === 'dark') await expect(active.nth(index)).toHaveCSS('margin-top', '0px')
+      const trigger = active.nth(index).locator('[data-image-dialog-trigger]')
+      const image = trigger.locator(':scope > img')
+      await expect(image).toHaveAttribute('src', new RegExp(`/presets/${files[theme][index].replace('.', '\\.')}$`))
+      await image.scrollIntoViewIfNeeded()
+      await expect.poll(() => image.evaluate((element) => element.complete && element.naturalWidth > 0)).toBe(true)
+      const source = await image.getAttribute('src')
+      await trigger.click()
+      await expect(dialog.locator('[data-image-dialog-viewport] img')).toHaveAttribute('src', source)
+      await dialog.locator('[data-image-dialog-close]').click()
+    }
+  }
+})
+
 test('zooms only the image in its dedicated dialog', async ({ page }) => {
   await page.goto('/customizations/images/')
 
@@ -71,21 +106,27 @@ test('opens every configuration screenshot in the image dialog', async ({ page }
 })
 
 test('opens every preset screenshot in the image dialog', async ({ page }) => {
-  await page.goto('/customizations/presets/')
-  const screenshots = page.locator('main [data-image-dialog-trigger]')
+  await page.goto('./customizations/presets/')
+  const groups = page.locator('starlight-tabs[data-sync-key="preset-color-scheme"]')
   const dialog = page.locator('[data-fluent-image-dialog]')
-  await expect(screenshots).toHaveCount(5)
+  await expect(groups).toHaveCount(6)
+  await expect(groups.locator('[data-image-dialog-trigger]')).toHaveCount(12)
 
-  for (let index = 0; index < 5; index++) {
-    const screenshot = screenshots.nth(index)
-    const source = await screenshot.locator('img').first().getAttribute('src')
-    await screenshot.click()
-    await expect(dialog).toBeVisible()
-    const image = dialog.locator('[data-image-dialog-viewport] img')
-    await expect(image).toHaveAttribute('src', source)
-    await expect.poll(() => image.evaluate((element) => element.complete && element.naturalWidth > 0)).toBe(true)
-    await dialog.locator('[data-image-dialog-close]').click()
-    await expect(dialog).not.toBeVisible()
+  for (const theme of ['Light', 'Dark']) {
+    await groups.first().getByRole('tab', { name: theme, exact: true }).click()
+    await expect(groups.locator('[role="tab"][aria-selected="true"]')).toHaveText(Array(6).fill(theme))
+    for (let index = 0; index < 6; index++) {
+      const screenshot = groups.nth(index).locator('[role="tabpanel"]:not([hidden]) [data-image-dialog-trigger]')
+      const source = await screenshot.locator('img').first().getAttribute('src')
+      expect(source).toMatch(new RegExp(`-${theme.toLowerCase()}\\.jpg$`))
+      await screenshot.click()
+      await expect(dialog).toBeVisible()
+      const image = dialog.locator('[data-image-dialog-viewport] img')
+      await expect(image).toHaveAttribute('src', source)
+      await expect.poll(() => image.evaluate((element) => element.complete && element.naturalWidth > 0)).toBe(true)
+      await dialog.locator('[data-image-dialog-close]').click()
+      await expect(dialog).not.toBeVisible()
+    }
   }
 })
 

@@ -1,5 +1,13 @@
 import { expect, test } from '@playwright/test'
 
+test('serves the configured favicon', async ({ page }) => {
+  await page.goto('./')
+  const href = await page.locator('link[rel="shortcut icon"]').getAttribute('href')
+  const response = await page.request.get(new URL(href, page.url()).href)
+  expect(response.ok()).toBe(true)
+  expect(response.headers()['content-type']).toContain('image/svg+xml')
+})
+
 test('adds a minimal settings popover to the right of the header', async ({ page }) => {
   await page.goto('/start-here/getting-started/')
   const header = page.locator('.page > header.header')

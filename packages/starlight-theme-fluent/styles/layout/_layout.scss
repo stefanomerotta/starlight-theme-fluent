@@ -17,16 +17,16 @@ header.header {
 // left sidebar
 sl-sidebar-pane {
   scrollbar-gutter: auto;
-  overflow: clip;
+  overflow: visible;
   border: none;
   border-radius: $border-radius;
-  box-shadow: $shadow;
 
   .sidebar-content {
     flex: 1;
     min-width: 0;
     padding-inline: 0;
     border-radius: $border-radius;
+    box-shadow: $shadow;
 
     &::after {
       content: none;
@@ -53,6 +53,7 @@ sl-sidebar-pane {
     height: 100%;
     display: flex;
     container-type: inline-size;
+    border-radius: var(--fluent-layout-border-radius);
   }
 
   // content
@@ -63,7 +64,7 @@ sl-sidebar-pane {
     overflow-x: hidden;
     overflow-y: auto;
     flex-grow: 1;
-    box-shadow: $shadow;    
+    box-shadow: $shadow;
 
     > main > .content-panel {
       padding-inline: tokens.spacing(s);

@@ -36,6 +36,9 @@ export default defineConfig({
       editLink: {
         baseUrl: "https://github.com/stefanomerotta/starlight-theme-fluent/edit/main/docs/"
       },
+      logo: {
+        src: "./src/assets/fluent-logo.svg"
+      },
       plugins: [starlightFluent()],
       sidebar: [
         {
@@ -62,7 +65,8 @@ export default defineConfig({
         { label: "Examples", items: [{ autogenerate: { directory: "examples" } }] }
       ],
       social: [{ href: "https://github.com/stefanomerotta/starlight-theme-fluent", icon: "github", label: "GitHub" }],
-      title: "Starlight Fluent"
+      title: "Starlight Fluent",
+      favicon: "/favicon.svg"
     })
   ]
 });
